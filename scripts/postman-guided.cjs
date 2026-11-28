@@ -1,5 +1,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
+function stableId(value) {
+  const h=createHash('sha256').update('smartshelf-guided/'+value).digest('hex');
+  return `${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`;
+}
 function buildGuided(source) {
   const collection = structuredClone(source);
   collection.info = { name: 'SmartShelf - COMPLETE Ordered Testing', schema: source.info.schema,
@@ -84,6 +89,16 @@ function buildGuided(source) {
   add(end,'Protect product with history - expected 409','DELETE','/products/{{productId}}',null,409);
   add(end,'Archive inventory product and preserve history','PUT','/products/{{productId}}',{...product,active:false});
   add(end,'Verify sample archived','GET','/products/{{productId}}',null,200,["pm.test('Sample archived',()=>pm.expect(pm.response.json().active).to.eql(false));"]);
+  collection.info._postman_id=stableId('collection');
+  for(const variable of collection.variable) variable.type='string';
+  for(const folder of collection.item){
+    folder.id=stableId(folder.name);
+    for(const item of folder.item){
+      item.id=stableId(item.name);
+      item.response=[];
+      for(const header of item.request.header)header.type='text';
+    }
+  }
   return collection;
 }
 module.exports={buildGuided};

@@ -32,7 +32,14 @@ function buildExports(source) {
   return { compatible, demo, connection };
 }
 function writeExports(source, directory = path.resolve(__dirname, '../postman')) {
-  fs.writeFileSync(path.join(directory, 'SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json'), JSON.stringify(require('./postman-guided.cjs').buildGuided(source), null, 2));
+  const guided=require('./postman-guided.cjs').buildGuided(source);
+  fs.writeFileSync(path.join(directory, 'SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json'), JSON.stringify(guided, null, 2));
+  const legacy=structuredClone(guided);
+  legacy.info.name='SmartShelf - Ordered Testing - Import Alternative';
+  legacy.info._postman_id='b'+guided.info._postman_id.slice(1);
+  legacy.info.schema='https://schema.getpostman.com/json/collection/v2.0.0/collection.json';
+  for(const folder of legacy.item)for(const item of folder.item)item.request.url=item.request.url.raw;
+  fs.writeFileSync(path.join(directory, 'SmartShelf_Ordered_Testing_Import_Alternative.postman_collection.json'), JSON.stringify(legacy, null, 2));
   const exports = buildExports(source);
   for (const [name, collection] of Object.entries(exports)) {
     const suffix = { compatible: 'Compatible', demo: 'Fixed_CRUD_Demo', connection: 'Connection_Test' }[name];

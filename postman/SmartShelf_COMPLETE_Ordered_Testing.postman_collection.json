@@ -2,7 +2,8 @@
   "info": {
     "name": "SmartShelf - COMPLETE Ordered Testing",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Run ALL folders once, from 01 to the last request, with manager credentials. IDs and JWT are saved automatically. Uses new PMTEST records; stock/order history is retained and the sample product is archived at the end. Never run against real shop data. Expected 400/401/404/409 responses are deliberate passing checks. Restart at request 01 for a fresh run."
+    "description": "Run ALL folders once, from 01 to the last request, with manager credentials. IDs and JWT are saved automatically. Uses new PMTEST records; stock/order history is retained and the sample product is archived at the end. Never run against real shop data. Expected 400/401/404/409 responses are deliberate passing checks. Restart at request 01 for a fresh run.",
+    "_postman_id": "d092fc98-0eb7-4ebd-a51e-1660ef5bed93"
   },
   "auth": {
     "type": "bearer",
@@ -17,59 +18,73 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://127.0.0.1:3001/api"
+      "value": "http://127.0.0.1:3001/api",
+      "type": "string"
     },
     {
       "key": "token",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "runId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "supplierId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "productId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "barcode",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "categoryId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "locationId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "destinationId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "orderId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "orderItemId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "auditId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "deleteSupplierId",
-      "value": ""
+      "value": "",
+      "type": "string"
     },
     {
       "key": "deleteProductId",
-      "value": ""
+      "value": "",
+      "type": "string"
     }
   ],
   "event": [],
@@ -94,7 +109,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "auth": {
@@ -144,7 +160,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "ca2b1cc0-1ef4-4477-acc7-33aec6a26cc5",
+          "response": []
         },
         {
           "name": "02 Read current user",
@@ -173,9 +191,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "1fb12523-eff9-473b-ad75-799fe90c64e2",
+          "response": []
         }
-      ]
+      ],
+      "id": "638cb821-b8f0-409e-a41b-ec0813897a78"
     },
     {
       "name": "02 - Complete supplier and product CRUD",
@@ -196,7 +217,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -221,7 +243,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "2297fcf6-5c25-437f-abba-182d2c7fd72c",
+          "response": []
         },
         {
           "name": "04 List suppliers",
@@ -249,7 +273,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "6cedc78f-af53-425d-a3e3-88f568196dcc",
+          "response": []
         },
         {
           "name": "05 Read supplier",
@@ -278,7 +304,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "902d53fc-d9df-47de-ad9d-142758e8919e",
+          "response": []
         },
         {
           "name": "06 Update supplier",
@@ -297,7 +325,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -321,7 +350,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "842faa12-20aa-4559-a0f6-54fde3b137c9",
+          "response": []
         },
         {
           "name": "07 Create disposable product",
@@ -339,7 +370,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -364,7 +396,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "f2c39c0e-62ff-4736-a75f-da61c18a2164",
+          "response": []
         },
         {
           "name": "08 List products",
@@ -392,7 +426,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "a2fdd939-14d5-4fe9-a5c2-d9cab08d0d6e",
+          "response": []
         },
         {
           "name": "09 Read product",
@@ -421,7 +457,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "296fde21-9048-43a6-a47c-391ee65203f5",
+          "response": []
         },
         {
           "name": "10 Update product",
@@ -440,7 +478,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -464,7 +503,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "494dd889-7590-4379-a8c5-5226006313c1",
+          "response": []
         },
         {
           "name": "11 Delete unused product",
@@ -493,7 +534,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d8479d70-7258-48e2-aaf9-b96ac6dfd98e",
+          "response": []
         },
         {
           "name": "12 Confirm product deleted - expected 404",
@@ -522,7 +565,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "99c3d593-ce8f-47ef-a15e-88d08194a303",
+          "response": []
         },
         {
           "name": "13 Delete unused supplier",
@@ -551,7 +596,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "2d742d49-a12b-456b-ae72-2052227aac1d",
+          "response": []
         },
         {
           "name": "14 Confirm supplier deleted - expected 404",
@@ -580,9 +627,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "c3d175a1-5fb7-4fa2-af18-c6140cb77537",
+          "response": []
         }
-      ]
+      ],
+      "id": "06df75b1-23fe-4946-a63d-391264b7a2b3"
     },
     {
       "name": "03 - Create a separate inventory sample",
@@ -603,7 +653,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -628,7 +679,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "9daf770c-1e6c-41c6-a9bd-5c0eb56ff88b",
+          "response": []
         },
         {
           "name": "16 Create category",
@@ -646,7 +699,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -671,7 +725,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "94aff75d-f8d6-4b66-a783-443b8510c35a",
+          "response": []
         },
         {
           "name": "17 List categories",
@@ -699,7 +755,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "9b73b21f-60c7-4a74-ae42-8a0019837fc9",
+          "response": []
         },
         {
           "name": "18 Create warehouse",
@@ -717,7 +775,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -742,7 +801,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "765148b7-ff78-464a-a640-c0fa7fa94b0f",
+          "response": []
         },
         {
           "name": "19 Create store",
@@ -760,7 +821,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -785,7 +847,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "5f4d7477-370a-4d1d-ac46-971fcc35d1a9",
+          "response": []
         },
         {
           "name": "20 List locations",
@@ -813,7 +877,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "00be64be-e4e7-4969-aaa3-e508e222dcca",
+          "response": []
         },
         {
           "name": "21 Create inventory product",
@@ -831,7 +897,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -857,7 +924,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8975cc8c-df87-483e-ad24-16210d3a00b2",
+          "response": []
         },
         {
           "name": "22 Find product by barcode",
@@ -887,9 +956,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "7adaf6fd-7ec6-4ded-a585-433d8650291d",
+          "response": []
         }
-      ]
+      ],
+      "id": "514ddee0-ca1d-455d-a477-a7cabbabebfd"
     },
     {
       "name": "04 - Intake, sale, transfer and physical audit",
@@ -911,7 +983,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -935,7 +1008,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "f7fb055e-cf7f-48da-a719-7b52e0ec1084",
+          "response": []
         },
         {
           "name": "24 Reject duplicate intake - expected 409",
@@ -954,7 +1029,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -978,7 +1054,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "10969859-2c10-4037-afee-a77a38584614",
+          "response": []
         },
         {
           "name": "25 Sell 3 units",
@@ -997,7 +1075,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1021,7 +1100,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "36ed2007-39e3-4ba5-afc8-e7c879ac6237",
+          "response": []
         },
         {
           "name": "26 Reject overselling - expected 409",
@@ -1040,7 +1121,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1064,7 +1146,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "38af9126-722c-4e79-a388-c171f0f1e3d9",
+          "response": []
         },
         {
           "name": "27 Transfer 5 units to store",
@@ -1083,7 +1167,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1107,7 +1192,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "101b025a-d968-4b8c-a194-5ff750697a75",
+          "response": []
         },
         {
           "name": "28 Read warehouse balances",
@@ -1144,7 +1231,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "5f61c827-ed8d-48ba-ac3c-a2295b7e86b0",
+          "response": []
         },
         {
           "name": "29 Read stock movements",
@@ -1179,7 +1268,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "03958171-a129-48a0-ac89-e604f0d040ee",
+          "response": []
         },
         {
           "name": "30 Read recorded sales - Lab 05",
@@ -1208,7 +1299,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "b33dd2ef-0175-4c32-a73e-b7c6667c95ae",
+          "response": []
         },
         {
           "name": "31 Create store count of 4 units",
@@ -1226,7 +1319,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1251,7 +1345,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "f37831bf-030b-4797-aae7-05314b22d692",
+          "response": []
         },
         {
           "name": "32 List audits",
@@ -1279,7 +1375,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "65f0c07a-3970-4af0-a509-143c862afbc0",
+          "response": []
         },
         {
           "name": "33 Read physical count",
@@ -1308,7 +1406,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "03705668-8411-4e1f-a8e7-e3eb625a116b",
+          "response": []
         },
         {
           "name": "34 Post count adjustment",
@@ -1328,7 +1428,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1352,9 +1453,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "50f6a909-fb41-4d01-ac56-ec3f0f506a06",
+          "response": []
         }
-      ]
+      ],
+      "id": "17234a74-f24c-4114-a56a-399b12912753"
     },
     {
       "name": "05 - Purchase order through completed receiving",
@@ -1375,7 +1479,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1400,7 +1505,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d9eb8b92-7583-4759-a884-0c9ba4cf8e61",
+          "response": []
         },
         {
           "name": "36 List purchase orders",
@@ -1428,7 +1535,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "f67661ac-b21c-4aa3-a305-1336d3a455f6",
+          "response": []
         },
         {
           "name": "37 Read order and save line ID",
@@ -1458,7 +1567,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "f7563f18-f295-41d3-ab88-dd66dcd24346",
+          "response": []
         },
         {
           "name": "38 Update draft order",
@@ -1477,7 +1588,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1501,7 +1613,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d86d3ad3-66ef-48e1-a153-10c18d177d19",
+          "response": []
         },
         {
           "name": "39 Refresh saved order line after update",
@@ -1531,7 +1645,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "59184bff-57f9-402d-a8c5-4c123a03d166",
+          "response": []
         },
         {
           "name": "40 Submit purchase order",
@@ -1551,7 +1667,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1575,7 +1692,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "733900a4-6dcf-4f62-aebe-83c5b4781819",
+          "response": []
         },
         {
           "name": "41 Approve as manager",
@@ -1595,7 +1714,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1619,7 +1739,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "6d1cba95-b4af-42fc-ab27-d2ea75be6a7d",
+          "response": []
         },
         {
           "name": "42 Receive all 10 ordered units",
@@ -1639,7 +1761,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1663,7 +1786,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "2e8447f6-6b6d-42be-a181-08a88375a1dc",
+          "response": []
         },
         {
           "name": "43 Read receiving history",
@@ -1693,7 +1818,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "4e9b5cdd-ff42-4a85-a4e9-e387aab5da1c",
+          "response": []
         },
         {
           "name": "44 Verify received status",
@@ -1723,9 +1850,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "55ee5583-4755-4a86-ab7c-53a9bc18f613",
+          "response": []
         }
-      ]
+      ],
+      "id": "079c4156-0a9e-4f96-af94-67cdebfc8b41"
     },
     {
       "name": "06 - Security checks and archive sample",
@@ -1756,7 +1886,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "4aab2a3c-2f85-4bfc-a97f-12228ce0a205",
+          "response": []
         },
         {
           "name": "46 Read automation settings without changing them",
@@ -1784,7 +1916,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "fd4e5f91-1fd3-4605-a31f-ca4613ae71b3",
+          "response": []
         },
         {
           "name": "47 Reject missing JWT - expected 401",
@@ -1815,7 +1949,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "20187e9c-b536-4c67-ac04-263c908c8968",
+          "response": []
         },
         {
           "name": "48 Reject invalid product - expected 400",
@@ -1833,7 +1969,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1857,7 +1994,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d50eb03e-3917-40ee-a642-0c2e61e0fb14",
+          "response": []
         },
         {
           "name": "49 Protect product with history - expected 409",
@@ -1886,7 +2025,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8c04ae25-83b3-44cd-a131-4960d61f7cf6",
+          "response": []
         },
         {
           "name": "50 Archive inventory product and preserve history",
@@ -1905,7 +2046,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -1929,7 +2071,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "c9666ac5-6fe9-470c-a5a8-5f358075d7cc",
+          "response": []
         },
         {
           "name": "51 Verify sample archived",
@@ -1959,9 +2103,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8bf4da64-d955-45d5-a3fa-32dc0c544ffd",
+          "response": []
         }
-      ]
+      ],
+      "id": "b2dc36dc-a604-4f75-a2fe-af2247e3b97a"
     }
   ]
 }

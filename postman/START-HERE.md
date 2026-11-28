@@ -3,6 +3,8 @@
 Use **SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json**.
 Collection name: **SmartShelf - COMPLETE Ordered Testing**.
 
+If the VS Code Postman extension rejects this import, try `SmartShelf_Ordered_Testing_Import_Alternative.postman_collection.json`. It contains the same 51 requests in Postman v2.0 format with simple URL strings. The main v2.1 export also includes explicit collection/folder/request identifiers. Neither file's local validation proves that an extension import succeeded. If both are rejected, reload VS Code using **Developer: Reload Window**, then retry or import into the Postman desktop app.
+
 It contains **51 numbered requests covering 35 distinct method/path endpoints**. Repeated requests verify changes and error handling; the distinct count exceeds the required 20.
 
 1. Start SmartShelf using `Start-SmartShelf.cmd`. Wait for its website/API URLs and ready message.
