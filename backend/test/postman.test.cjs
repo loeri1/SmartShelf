@@ -6,6 +6,18 @@ const vm = require('node:vm');
 const { buildExports } = require('../../scripts/postman-exports.cjs');
 const source = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../postman/SmartShelf.postman_collection.json'), 'utf8'));
 
+test('Guided collection has 20+ distinct endpoints and matches its generator', () => {
+  const generated = require('../../scripts/postman-guided.cjs').buildGuided(source);
+  const saved = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../postman/SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json'), 'utf8'));
+  assert.deepEqual(saved, generated);
+  const steps = saved.item.flatMap(f => f.item);
+  const endpoints = new Set(steps.map(i => i.request.method+' '+i.request.url.raw.split('?')[0].replace(/\{\{(?!baseUrl)[^}]+\}\}/g, ':id')));
+  assert.equal(steps.length, 51);
+  assert.equal(endpoints.size, 35);
+  const methods = new Set(steps.map(i => i.request.method));
+  for (const method of ['GET','POST','PUT','PATCH','DELETE']) assert.ok(methods.has(method));
+});
+
 test('Postman exports preserve the workflow, authorization, and deletion safeguards', () => {
   const { demo, compatible, connection } = buildExports(source);
   assert.equal(connection.item.length, 2);

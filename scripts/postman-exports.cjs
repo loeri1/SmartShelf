@@ -32,6 +32,7 @@ function buildExports(source) {
   return { compatible, demo, connection };
 }
 function writeExports(source, directory = path.resolve(__dirname, '../postman')) {
+  fs.writeFileSync(path.join(directory, 'SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json'), JSON.stringify(require('./postman-guided.cjs').buildGuided(source), null, 2));
   const exports = buildExports(source);
   for (const [name, collection] of Object.entries(exports)) {
     const suffix = { compatible: 'Compatible', demo: 'Fixed_CRUD_Demo', connection: 'Connection_Test' }[name];

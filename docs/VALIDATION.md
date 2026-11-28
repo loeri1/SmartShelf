@@ -31,6 +31,8 @@ Revalidated November 27, 2026 (Asia/Taipei). Original implementation validation 
 
 ## Verification still required
 
+Ordered Postman workflow added November 28: `SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json` passed all 51 saved requests/scripts against the isolated test API, covering 35 unique method/path endpoints. Assertions include stock arithmetic, completed order status and archived sample status. Both export regression tests and official schema validation passed. See `postman/START-HERE.md` for manual import/run instructions; this automated run does not claim a Postman application UI run.
+
 Rechecked November 28, 2026: both production builds passed; all 9 tests passed with no skips on the separate test database (110 original API checks, 55 lab API checks, six domain tests and one Postman export regression). The committed export generator now refreshes every import variant; its regression test detects stale exports and loss of the inactive-product deletion safeguard. See REQUIREMENTS-RECHECK.md for remaining course requirements.
 
 - Manual website visual/accessibility testing and real device responsiveness: browser automation was unavailable.
