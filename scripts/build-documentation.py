@@ -24,12 +24,12 @@ else:
     pdfmetrics.registerFont(Font('BodyBold','Helvetica-Bold','WinAnsiEncoding'))
 pdfmetrics.registerFontFamily('Body',normal='Body',bold='BodyBold')
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle('BodyTextCustom',fontName='Body',fontSize=9,leading=14,textColor=INK,spaceAfter=8))
+styles.add(ParagraphStyle('BodyTextCustom',fontName='Body',fontSize=11.5,leading=18,textColor=INK,spaceAfter=12))
 styles.add(ParagraphStyle('H1Custom',fontName='BodyBold',fontSize=23,leading=29,textColor=GREEN,spaceAfter=18,spaceBefore=8,keepWithNext=True))
-styles.add(ParagraphStyle('H2Custom',fontName='BodyBold',fontSize=12,leading=17,textColor=GREEN,spaceBefore=13,spaceAfter=8,keepWithNext=True))
-styles.add(ParagraphStyle('SmallCustom',fontName='Body',fontSize=7.5,leading=11,textColor=MUTED,spaceAfter=7))
-styles.add(ParagraphStyle('CellCustom',fontName='Body',fontSize=7.1,leading=10,textColor=INK))
-styles.add(ParagraphStyle('CellHead',fontName='BodyBold',fontSize=7,leading=10,textColor=GREEN))
+styles.add(ParagraphStyle('H2Custom',fontName='BodyBold',fontSize=15,leading=21,textColor=GREEN,spaceBefore=19,spaceAfter=10,keepWithNext=True))
+styles.add(ParagraphStyle('SmallCustom',fontName='Body',fontSize=9,leading=13,textColor=MUTED,spaceAfter=10))
+styles.add(ParagraphStyle('CellCustom',fontName='Body',fontSize=9.5,leading=14,textColor=INK))
+styles.add(ParagraphStyle('CellHead',fontName='BodyBold',fontSize=9.5,leading=14,textColor=GREEN))
 styles.add(ParagraphStyle('CoverTitle',fontName='BodyBold',fontSize=43,leading=48,textColor=GREEN,spaceAfter=18))
 styles.add(ParagraphStyle('CoverSub',fontName='Body',fontSize=19,leading=27,textColor=INK,spaceAfter=25))
 def clean(s):
@@ -45,7 +45,7 @@ def table(rows,widths=None):
     values=[[p(c,'CellHead' if i==0 else 'CellCustom') for c in row] for i,row in enumerate(rows)]
     n=len(rows[0]); widths=widths or [483/n]*n
     t=Table(values,colWidths=widths,repeatRows=1,hAlign='LEFT')
-    padding=5 if widths[0]==270 else 8
+    padding=9
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),LIGHT),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.6,LINE),('LINEBELOW',(0,1),(-1,-1),.35,LINE),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),padding),('BOTTOMPADDING',(0,0),(-1,-1),padding)]))
     return t
 
@@ -95,12 +95,12 @@ def chrome(canvas,doc):
         canvas.setFillColor(GREEN);canvas.rect(0,826,595,16,fill=1,stroke=0)
         canvas.setFillColor(MUTED);canvas.setFont('Body',7);canvas.drawString(56,807,'SMARTSHELF / TECHNICAL DOCUMENTATION')
         canvas.setStrokeColor(LINE);canvas.line(56,43,539,43)
-        canvas.setFont('Body',7);canvas.drawString(56,29,'Gerald T. Cuario / ITEC 116 / Local prototype');canvas.drawRightString(539,29,str(doc.page))
+        canvas.setFont('Body',8);canvas.drawString(56,29,'SmartShelf / Project documentation');canvas.drawRightString(539,29,str(doc.page))
     canvas.restoreState()
 def heading(text):
     q=p(text,'H1Custom');q.tocTitle=clean(text);return q
 story=[]
-story += [Spacer(1,52),p('ITEC 116 / INDIVIDUAL FINAL PROJECT','SmallCustom'),Spacer(1,32),p('SmartShelf','CoverTitle'),p('Cloud-Based Retail<br/>Inventory Management System','CoverSub'),p('Systems Integration Backend Prototype','H2Custom'),Spacer(1,15),table([['PREPARED BY','COURSE'],['Gerald T. Cuario','IT Elective 4 - Systems Integration and Architecture 2'],['Instructor','John Vincent A. Dallego, MIT']],[175,308]),Spacer(1,28),p('NestJS / TypeORM / MySQL / JWT / React','H2Custom'),p('Updated November 28, 2026 / Asia/Taipei','SmallCustom'),Spacer(1,25),p('Submission links','H2Custom'),p('GitHub repository: https://github.com/loeri1/SmartShelf (public).'),p('Narrated video: PENDING - record, upload, and insert a tested sharing link.'),Spacer(1,20),p('Local implementation and automated API evidence are included. Live external services, manual browser/Postman verification, meaningful Git history, the narrated recording, and presentation remain student tasks.','SmallCustom'),PageBreak()]
+story += [Spacer(1,25),p('ITEC 116 / INDIVIDUAL FINAL PROJECT','SmallCustom'),Spacer(1,20),p('SmartShelf','CoverTitle'),p('Cloud-Based Retail<br/>Inventory Management System','CoverSub'),p('My Systems Integration Backend Prototype','H2Custom'),Spacer(1,12),table([['PREPARED BY','COURSE'],['Gerald T. Cuario','IT Elective 4 - Systems Integration and Architecture 2'],['Instructor','John Vincent A. Dallego, MIT']],[175,308]),Spacer(1,20),p('NestJS / TypeORM / MySQL / JWT / React','H2Custom'),p('Updated November 28, 2026 / Asia/Taipei','SmallCustom'),Spacer(1,15),p('My submission links','H2Custom'),p('GitHub: https://github.com/loeri1/SmartShelf (public).'),p('Video: pending - I will add my tested sharing link after recording.'),Spacer(1,12),p('I document my local implementation and recorded automated test results. I also identify the manual checks, recording and presentation work I still need to complete.','SmallCustom'),PageBreak()]
 story.append(p('Contents','H1Custom'))
 toc=TableOfContents();toc.levelStyles=[ParagraphStyle('TOCEntryCustom',fontName='Body',fontSize=10,leading=16,textColor=INK,spaceBefore=4,leftIndent=0,firstLineIndent=0)]
 story += [toc]
@@ -115,7 +115,11 @@ def markdown_section(text):
             flush();title=line[3:];story.extend([PageBreak(),heading(title)])
             if title.startswith('3. '):story.extend([Diagram('architecture'),Spacer(1,12)])
             if title.startswith('4. '):story.extend([Diagram('inventory'),p('Core inventory relationships. Arrows point from parent to child.','SmallCustom'),Diagram('operations'),Spacer(1,10)])
-        elif line.startswith('### '):flush();story.append(p(line[4:],'H2Custom'))
+        elif line.startswith('### '):
+            flush()
+            if line[4:] in ['How my request flows through the layers','Responses and supported operations']:
+                story.append(PageBreak())
+            story.append(p(line[4:],'H2Custom'))
         elif line.startswith('|'):
             flush();rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
@@ -124,7 +128,11 @@ def markdown_section(text):
                 i+=1
             if rows:story.extend([table(rows,[270,71,71,71] if rows[0][0]=='Action' else None),Spacer(1,10)])
             continue
-        elif line.startswith('- '):flush();story.append(p('- '+line[2:]))
+        elif line.startswith('- '):
+            flush();bullets=[]
+            while i<len(lines) and lines[i].strip().startswith('- '):
+                bullets.append(p('- '+lines[i].strip()[2:]));i+=1
+            story.append(KeepTogether(bullets));continue
         elif not line:flush()
         else:pending.append(line)
         i+=1
@@ -136,8 +144,12 @@ routes=json.loads((ROOT/'docs/endpoint-inventory.json').read_text())
 story.append(table([['METHOD','PATH','ROLES','REQUEST DTO']]+[[r['method'],r['path'],'Public' if r['public'] else '/'.join({'manager':'M','purchasing':'P','clerk':'C'}[v] for v in r['roles']),r.get('body','-')] for r in routes],[49,205,57,172]))
 story += [PageBreak(),heading('Appendix B. Entity data dictionary')]
 dictionary=(ROOT/'docs/DATA-DICTIONARY.md').read_text()
-markdown_section(dictionary[dictionary.index('Every domain table'):])
-story += [PageBreak(),heading('Appendix C. Actual API evidence'),p('The following response excerpts are taken from the running application. They are rendered response evidence, not screenshots of Postman. Capture representative Postman screenshots during your own manual run and add them before submission.')]
+markdown_section(dictionary[dictionary.index('Every domain table'):].replace('## ','### '))
+story += [PageBreak(),heading('Appendix C. My API test evidence'),p('I include sanitized results from the running application and the official Newman runner. These tables are automated evidence, not screenshots of Postman. I still need to add representative screenshots from my manual demonstration.')]
+products=json.loads((ROOT/'docs/products-demo-evidence.json').read_text())
+story += [p('Products recording demonstration - official Newman runtime','H2Custom'),p(f"Recorded {products['recordedAt']}. {products['requests']} requests, {products['assertions']} assertions, {products['failures']} failures. Login and supplier setup are included before the product CRUD requests. The final GET 404 confirms deletion.")]
+story.append(table([['REQUEST','METHOD','STATUS']]+[[e['name'],e['method'],str(e['status'])] for e in products['evidence']],[355,65,63]))
+story += [Spacer(1,12),p('Observed product values','H2Custom'),p('POST: price 20 and cost 10. PUT: price 99 and cost 30. PATCH: price 149 while cost remains 30. Product names identify CREATED, PUT UPDATED and PATCH UPDATED stages. Private login bodies and JWT values are omitted from this evidence.'),Spacer(1,14)]
 examples=json.loads((ROOT/'docs/response-examples.json').read_text())
 example=examples.get('products?limit=2',{})
 if example:
@@ -148,12 +160,9 @@ if example:
 evidence=json.loads((ROOT/'docs/api-test-evidence.json').read_text())
 story += [Spacer(1,18),p('Automated HTTP evidence','H2Custom'),p(f"Recorded {evidence['recordedAt']}. {evidence['requests']} method/path/status checks passed; additional parallel assertions tested competing sales. See api-test-evidence.json and VALIDATION.md for complete details and remaining verification gaps.")]
 story.append(table([['METHOD','REQUEST','STATUS']]+[[r['method'],r['path'],str(r['status'])] for r in evidence['evidence'][:8]],[65,350,68]))
-story += [PageBreak(),heading('Appendix D. Labs 03-06 alignment'),p('The following comparison preserves the original system and explains field mappings, safe extensions, and remaining student tasks. All five supplied documents were read, including the scanned diagrams.')]
-alignment=(ROOT/'docs/LAB-ALIGNMENT.md').read_text(encoding='utf8')
-markdown_section(alignment[alignment.index('## Brief lab-by-lab analysis'):].replace('## ','### '))
-story += [PageBreak(),heading('Appendix E. Requirements recheck')]
-audit=(ROOT/'docs/REQUIREMENTS-RECHECK.md').read_text(encoding='utf8')
-markdown_section(audit[audit.index('The final-project guidelines'):].replace('## ','### '))
+story += [PageBreak(),heading('Appendix D. My lab alignment'),p('I carried forward the purpose and data concepts of my earlier laboratory activities while adapting the implementation to the final project stack.')]
+story.append(table([['ACTIVITY','HOW I CARRIED IT FORWARD'],['Lab 03 - system proposal','I retained the retail inventory idea, barcode-assisted workflows, supplier purchasing, alerts and operational reporting. I used NestJS and MySQL for the final-project stack.'],['Lab 04 - database design','I retained the core users, products, suppliers, inventory, movements, orders, order items and sales concepts. I added location-specific balances and supporting operational tables.'],['Lab 05 - REST API','I implemented the proposed resource operations under /api/v1. I mapped lab field names to the same database records used by my website and retained the original API routes.'],['Lab 06 - authentication','I applied hashed passwords, JWT authentication, active-account checks, role restrictions, validation and consistent error responses.']],[147,336]))
+story += [Spacer(1,16),p('My remaining work','H2Custom'),p('I still need to finish my narrated recording and representative screenshots, verify the sharing link, rehearse the live presentation and complete the outstanding manual device and integration checks. My local technical results do not establish live cloud delivery or production deployment.')]
 
 doc=Doc(str(OUT),pagesize=(595,842),leftMargin=56,rightMargin=56,topMargin=66,bottomMargin=58,title='SmartShelf - Final Project Documentation',author='Gerald T. Cuario')
 doc.addPageTemplates([PageTemplate(id='standard',frames=Frame(56,58,483,718,id='body',leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0),onPage=chrome)])

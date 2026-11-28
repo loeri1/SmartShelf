@@ -45,6 +45,7 @@ function writeExports(source, directory = path.resolve(__dirname, '../postman'))
     const suffix = { compatible: 'Compatible', demo: 'Fixed_CRUD_Demo', connection: 'Connection_Test' }[name];
     fs.writeFileSync(path.join(directory, `SmartShelf_${suffix}.postman_collection.json`), JSON.stringify(collection, null, 2));
   }
+  if(directory===path.resolve(__dirname,'../postman'))require('./build-modular-postman.cjs').write();
 }
 module.exports = { buildExports, writeExports };
 if (require.main === module) writeExports(JSON.parse(fs.readFileSync(path.resolve(__dirname, '../postman/SmartShelf.postman_collection.json'), 'utf8')));

@@ -15,7 +15,7 @@ Latest audit: [REQUIREMENTS-RECHECK.md](REQUIREMENTS-RECHECK.md). November 28 re
 | Correct relational design and ORM entities | Entity relations, ERD, dictionary, constraints | Implemented; MySQL exercised |
 | README, ignore dependencies/secrets | Root README/.gitignore and .env.example | Prepared |
 | Personal GitHub repository and instructor access | Public https://github.com/loeri1/SmartShelf | Public access verified; submit the repository link |
-| Five meaningful commits | Initial baseline captures existing implementation; earlier history was not fabricated | Continue real testing/refinement milestones and verify history before submission |
+| Five meaningful commits | Eight actual commits verified on main; earlier history was not fabricated | Minimum met |
 | PDF documentation including TOC and required chapters | PROJECT.md and generated PDF | Prepared locally; review before submission |
 | Cover GitHub/video links | GitHub repository link added; video placeholder remains | Student must add the tested video link |
 | SQL database export | database/smartshelf.sql; users redacted/disabled | Generated from real demo database |
@@ -33,6 +33,8 @@ Latest audit: [REQUIREMENTS-RECHECK.md](REQUIREMENTS-RECHECK.md). November 28 re
 | Documentation matches implementation | API/data/architecture references generated or checked | Prepared; final student review required |
 
 ## Before handing in
+
+Documentation revision: the References chapter was removed at the student's request. The course checklist requires references, so this edition leaves that documentation item unmet. Eight actual commits were verified on main, meeting the minimum five. The Products recording demo passed Newman with 12 requests, 18 assertions and zero failures; see products-demo-evidence.json.
 
 - [ ] Open and review the PDF; replace cover link placeholders.
 - [ ] Follow the README on a clean checkout/database.

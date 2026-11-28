@@ -20,12 +20,14 @@ Run `node scripts/postman-exports.cjs` from the repository root to refresh the t
 
 ## Still required before submission
 
+Latest revision: the Products recording collection passed the official Newman runtime (12 requests, 18 assertions, zero failures). Eight genuine commits were verified. The References chapter was removed at the student's request; the course's references requirement is therefore unmet in this edition. The 10-page speaking guide now matches the Products-only collection.
+
 | Item | Next action |
 |---|---|
 | Representative Postman screenshots in the PDF | Run the fixed CRUD demo, capture actual requests/responses and include them in the documentation. Automated JSON evidence does not replace the specified screenshots. |
 | Narrated 5–10 minute video | Follow DEMO-AND-PRESENTATION.md, record your voice and real application, upload it, test access, and add its link to the cover. |
 | Presentation slides and Week 17 presentation | Turn the prepared outline into slides, rehearse the 10–15 minute presentation and prepare for Q&A. |
-| Five meaningful commits | Count actual commits before submission. This recheck adds a genuine refinement commit; earlier development history has not been reconstructed or fabricated. |
+| Five meaningful commits | Met: eight genuine commits verified on main. Review the real changes before presenting. |
 | Manual website/device checks | Check desktop/mobile screens, barcode camera or scanner, and the manual fallback. |
 | Final hand-in | Review the PDF, SQL and JSON files; submit the public repository and required deliverables through the course channel. |
 

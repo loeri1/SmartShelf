@@ -1,11 +1,10 @@
 # SmartShelf: Cloud-Based Retail Inventory Management System
 
-**Student:** Gerald T. Cuario  
+**Prepared by:** Gerald T. Cuario  
 **Course:** ITEC 116 - IT Elective 4, Systems Integration and Architecture 2  
-**Project:** Individual Systems Integration Backend Prototype  
 **Instructor:** John Vincent A. Dallego, MIT  
-**GitHub repository:** https://github.com/loeri1/SmartShelf (public)  
-**Narrated video:** [PENDING: student must record, upload, and supply tested link]
+**GitHub:** https://github.com/loeri1/SmartShelf (public)  
+**Video:** Pending - I will add my tested sharing link after recording.
 
 ## Table of contents
 
@@ -14,164 +13,233 @@
 3. System Architecture
 4. Database Design
 5. REST API Design
-6. Authentication & Security
+6. Authentication and Security
 7. Backend Implementation
 8. API Testing and Validation
 9. Conclusion
-10. References
-11. Appendix
+10. Appendix
 
 ## 1. Project Overview
 
-SmartShelf centralizes retail inventory for inventory/warehouse clerks, purchasing officers, and store managers/business owners. It records stock changes, sales, physical counts, supplier relationships, purchase orders, and receiving. Low-stock alerts and operational reports help reduce shortages, overstocking, count errors, and unrecorded movements.
+I developed SmartShelf to organize retail inventory in one workspace. My system helps clerks, purchasing officers and managers track products, suppliers, stock changes, sales, physical counts and purchase orders.
 
-The system follows Gerald T. Cuario's Lab 03 proposal. Lab 03's proposed Express/PostgreSQL stack is replaced with NestJS/TypeORM/MySQL as required by the final-project document. The proposed mobile scanning client is implemented as a responsive web interface supporting camera detection where the browser provides BarcodeDetector, handheld keyboard-style scanners, and manual entry. No native mobile app is claimed.
+I continued the business idea from my Lab 03 proposal. For my final project, I used NestJS, TypeORM and MySQL to meet the required stack. My React frontend provides the website interface for these backend workflows.
 
-The submitted work is a local backend prototype with a functional React client. Live cloud integrations are configurable but have not been verified with real credentials. This documentation distinguishes implemented behavior from student submission tasks and unverified external behavior.
+My objective is to make stock information easier to check and update. Low-stock alerts, purchasing workflows and reports support decisions about replenishment and stock availability.
+
+I currently run SmartShelf as a local prototype. I included configurable Twilio and S3 adapters, but I have not verified live cloud delivery or storage. My default demonstration uses mock SMS and local report files.
 
 ## 2. System Analysis
 
-### Existing problems
+### Problems I address
 
-Retailers can lose sales when fast-moving items run out, lose money through overstocking, and make purchasing decisions from inaccurate manual records. Separate spreadsheets or paper logs can conceal unrecorded stock movements and delay supplier replenishment.
+Retailers can lose sales when products run out and tie up money in excess stock. Paper logs and separate spreadsheets can also make movements difficult to trace.
 
-### Objectives
+I designed my website and API around a shared MySQL database. I can inspect the same stored records in phpMyAdmin after making a change through Postman or the website.
 
-- Persist and retrieve an accurate product catalog and supplier relationships.
-- Record intake, sales, stock-out, transfers, and audit adjustments with an actor and timestamp.
-- Track whole-unit stock by warehouse/store/shelf location.
-- Prevent negative stock and duplicate receiving.
-- Provide role-specific workflows and protected APIs.
-- Detect low stock, optionally draft replenishment orders, and queue urgent notifications.
-- Produce valuation, stock-turnover, and movement reports from recorded data.
+### My objectives
 
-### Permission matrix
+- Maintain products and their supplier relationships.
+- Record intake, sales, stock-out, transfers and audit adjustments.
+- Track whole-unit stock at different locations.
+- Prevent negative balances and duplicate receiving.
+- Restrict operations according to each account's role.
+- Detect low stock and optionally prepare draft replenishment orders.
+- Generate valuation, turnover and movement reports.
 
-All active authenticated roles may view the catalog, locations, inventory, movements, orders, audits, dashboard, and alerts. The backend re-reads the current account on every request, so deactivation takes effect without waiting for token expiry.
+### Roles and permissions
+
+I use three roles: manager, purchasing officer and clerk. The backend checks the current account on every protected request, so deactivation takes effect without waiting for token expiry.
 
 | Action | Manager | Purchasing officer | Clerk |
 |---|---|---|---|
-| Product create/update/delete; category/location creation | Yes | No | No |
-| Supplier create/update/delete | Yes | Yes | No |
-| Intake, sales, stock-out, transfers | Yes | No | Yes |
-| Manual signed stock adjustments | Yes | No | No |
-| Create physical-count audit | Yes | No | Yes |
+| Create, update or delete products | Yes | No | No |
+| Create categories and locations | Yes | No | No |
+| Create, update or delete suppliers | Yes | Yes | No |
+| Intake, sales, stock-out and transfers | Yes | No | Yes |
+| Signed stock adjustments | Yes | No | No |
+| Create physical-count audits | Yes | No | Yes |
 | Post audit adjustments | Yes | No | No |
-| Create/edit/delete draft PO; submit/cancel eligible PO | Yes | Yes | No |
-| Approve submitted PO | Yes | No | No |
-| Receive approved/partially received PO | Yes | No | Yes |
-| Scan low stock; acknowledge alert | Yes | Yes | No |
-| Generate/download reports | Yes | Yes | No |
-| Notification history/retry; team; automation settings | Yes | No | No |
+| Manage draft orders; submit or cancel eligible orders | Yes | Yes | No |
+| Approve submitted orders | Yes | No | No |
+| Receive approved or partly received orders | Yes | No | Yes |
+| Scan low stock and acknowledge alerts | Yes | Yes | No |
+| Generate and download reports | Yes | Yes | No |
+| Manage staff, settings and notification retries | Yes | No | No |
 
-### Scope and assumptions
+### My scope
 
-This is an inventory system rather than a checkout/payment processor. Sales are explicit records linked uniquely to immutable stock movements, with selling-price and actor snapshots; there are no payments or multi-line sales invoices. Quantities are whole units. Monetary values use PHP display formatting and MySQL DECIMAL storage. Automatic purchasing creates drafts only and chooses the lowest-ID active associated supplier and first active location; a buyer reviews the draft before submission. Notifications are triggered when an alert becomes urgent, not continuously for every movement. Changing settings does not retroactively resend acknowledged alerts.
+I focus on inventory rather than payment processing. Sales preserve the product, quantity, acting user and selling price, but I have not implemented payments or multi-line sales invoices.
 
-Labs 04-06 have now been reviewed. The implementation carries forward the eight core entities, Lab 05 versioned API/field names, and Lab 06 authentication/security flow. See LAB-ALIGNMENT.md for explicit mappings and limited improvements. The official deadline is the instructor's announced deadline; the source specifies Week 17 but no calendar date.
+I use whole-unit quantities and PHP currency display, with MySQL DECIMAL storage. Automatic replenishment creates drafts for review; it does not approve or receive orders automatically.
 
 ## 3. System Architecture
 
-The React dashboard and mobile-friendly scanner call the REST API. NestJS controllers validate incoming DTOs and delegate to business services. Services use TypeORM repositories through a transactional EntityManager. MySQL stores relational data. The notification outbox and report storage adapters separate external service failures from stock commits.
+I use React to send HTTP requests to my NestJS backend. The backend validates input, checks authentication and permissions, and calls a business service.
 
-See `ARCHITECTURE.md` for the architecture diagram, ERD, and transaction boundaries. Runtime data flow is Client/Postman -> Controller -> Service -> Repository -> MySQL, followed by the response through the service/controller to the client.
+My services use TypeORM repositories to read and write MySQL records. Inventory and receiving operations use transactions so related records succeed or fail together.
 
-Local HTTP binds to loopback only. An HTTPS reverse proxy is required before external deployment; HTTPS deployment is not claimed. The scheduler assumes one running backend instance. Twilio defaults to mock and report storage defaults to local.
+### How my request flows through the layers
+
+- Client: Postman or my website sends the request.
+- Controller: receives the request and calls a service.
+- DTO: defines the input and its validation rules.
+- Service: checks business rules and prepares the operation.
+- Repository: performs database work through TypeORM.
+- Database: MySQL stores the records.
+- Response: the result returns through the service and controller.
+
+For product creation, I receive the request in createProduct in controllers.ts. I prepare the data in saveProduct in catalog.service.ts and save it with getRepository(Product).save(p). The Product entity in entities.ts defines the database mapping.
+
+### My local deployment
+
+I use loopback HTTP locally. External deployment would require HTTPS configuration, which I have not completed. My scheduler assumes one backend instance.
+
+I separate SMS and report storage from stock transactions so a provider failure does not undo a valid stock operation.
 
 ## 4. Database Design
 
-TypeORM defines entities for users, categories, suppliers, products, product-supplier links, locations, balances, movements, operation keys, purchase orders/items, receipts/items, audit sessions/items, alerts, notification attempts, reports, settings, and explicit Sales rows. Roles use an enum on users. The product-supplier junction is managed by TypeORM's many-to-many mapping.
+I define TypeORM entities for users, products, suppliers, categories, locations, balances, movements, sales, orders, receiving, audits, alerts, notifications, reports and settings. My product-supplier junction supports multiple suppliers per product.
 
-One-to-many relationships represent order lines, receipt lines, and audit items. Each balance is unique per product/location. SKU, barcode, user email, and idempotency keys have database uniqueness constraints. Foreign keys prevent deleting referenced history. Draft order deletion may cascade only to its unreceived draft items.
+Each product/location pair has one balance. Unique constraints protect SKU, barcode, user email and operation keys. Foreign keys prevent deleting referenced history.
 
-The balance table is a deliberate projection for efficient inventory lookup. Every balance change and matching ledger entry commit together. Sale movement lines preserve transaction-time unit cost and selling price. No API updates or deletes stock movements.
+### Balances and history
 
-See `DATA-DICTIONARY.md` and the actual `database/smartshelf.sql` export for fields, keys, and relationships. The export redacts/disables users while preserving their IDs; after import, seeding creates a new private manager. Runtime synchronize is false; migrations must be applied explicitly.
+I keep balances for efficient lookup and movement records for traceability. Each stock change updates the balance and movement together in one transaction.
+
+My sale records link to stock movements and preserve transaction-time cost and selling price. Later catalog edits do not replace those snapshots.
+
+### Database access and export
+
+My website uses smartshelf_demo on port 13306. My SmartShelf phpMyAdmin connection points to that database. XAMPP's database on port 3307 is separate.
+
+I include a sanitized SQL export that preserves user IDs for relationships while redacting and disabling exported accounts. After restoring it, I use private configuration and seeding to provision an active manager.
+
+I keep runtime schema synchronization disabled and apply migrations explicitly. Appendix B contains the data dictionary.
 
 ## 5. REST API Design
 
-The Lab 05 contract is implemented under /api/v1 with productName/unitPrice/reorderLevel, supplierName, quantityOnHand, movementType/quantityChange, purchase-order items, Sales, and fullName/isActive. It adds 26 routes to the original 47. Existing website routes remain compatible. Account actors come from the validated JWT and cannot be overridden. See LAB-ALIGNMENT.md for status, inventory aggregation, and physical-column mappings.
+I implemented 73 distinct method/path combinations, exceeding the minimum of 20. My API includes GET, POST, PUT, PATCH and DELETE. Products and Suppliers provide complete business CRUD in addition to authentication.
 
-The API implements 73 distinct method/path combinations, exceeding the required 20. Products and Suppliers both provide complete CRUD in addition to authentication. The application uses GET, POST, PUT, PATCH, and DELETE.
+I retain 47 original routes and 26 lab-compatible routes under /api/v1. The versioned API maps the lab field names to the same records used by my website.
 
-Resource paths include `/products`, `/suppliers`, `/inventory/balances`, `/inventory/movements`, `/purchase-orders`, `/audits`, `/alerts`, and `/reports`. Every business route requires a bearer JWT. POST normally returns 201; login returns 200; other successful operations return 200. Validation errors return 400, authentication failures 401, guard authorization failures 403, missing resources 404, conflicts 409, and excessive login attempts 429.
+### My Products demonstration
 
-See `API.md` for the exhaustive role/body/status inventory, `openapi.json` for machine-readable schemas, and `response-examples.json` for captured responses. List pagination is provided for products, suppliers, balances, and movements. Other history lists are limited to the latest 100 records in this prototype.
+I use a 12-request Products-only collection for my recording. It includes login, current-user access, supplier setup, product CRUD, verification and cleanup.
 
-## 6. Authentication & Security
+| Operation | What I show | Status |
+|---|---|---|
+| POST | Create an inactive sample product | 201 |
+| GET | Retrieve its saved details | 200 |
+| PUT | Change name, description, cost and price | 200 |
+| PATCH | Change name and price; preserve cost | 200 |
+| DELETE | Remove the unused sample | 200 |
+| GET after deletion | Confirm the sample is absent | 404 |
 
-Passwords are hashed with bcrypt (cost 12), not stored in plaintext. Manager-created passwords require 12-72 characters. Login returns a one-hour HS256 JWT with issuer and audience validation and explicit userId/role claims. Business routes check the token, active account, and allowed role. Public self-registration and role escalation are absent. A manager cannot deactivate themselves or remove the last active manager.
+My sample price changes from 20 to 99 to 149. Cost changes from 10 to 30 with PUT and remains 30 after PATCH.
 
-The JWT secret must be at least 32 characters and cannot be the template placeholder. ValidationPipe transforms and validates DTOs, rejects unknown fields, and validates nested line arrays. Parameter IDs use ParseIntPipe. SQL operations use repository/query-builder parameters. An exception filter returns consistent errors without raw SQL or secrets. Helmet supplies response headers. CORS is restricted to the configured frontend origin. Login is limited to 30 attempts per IP in a 15-minute window; this in-memory limiter resets at process restart and is not distributed.
+The versioned PATCH response uses productName/unitPrice. The normal API uses name/price. Both update the products table.
 
-The frontend retains the token in React memory only. Refreshing the page requires login again. Database data is never substituted with browser storage. Password hashes are excluded from ordinary ORM reads and scrubbed from user-creation responses. Secret environment files, dependencies, runtime data, and logs are ignored by Git.
+### Responses and supported operations
+
+My business routes require a bearer JWT. POST normally returns 201; login returns 200. Successful reads, updates and deletes return 200.
+
+I use 400 for validation errors, 401 for missing or invalid authentication, 403 for insufficient permissions, 404 for missing records, 409 for business conflicts and 429 for excessive login attempts.
+
+I include every implemented route in my organized collection. I do not add unsupported methods just to make modules look identical. Stock history uses corrective movements, staff can be deactivated, and settings supports GET and PUT.
+
+## 6. Authentication and Security
+
+I hash account passwords with bcrypt at cost 12. Manager-created passwords require 12-72 characters. I exclude password hashes from ordinary responses.
+
+My login returns a one-hour HS256 JWT. Protected routes check the token, issuer, audience, active account and allowed role. I derive the acting user from the authenticated account rather than trusting a submitted user ID.
+
+### Account access
+
+I use manager-provisioned staff accounts instead of public registration. A manager cannot deactivate their own account or remove the last active manager.
+
+My frontend includes password visibility controls. It keeps the JWT in React memory, so refreshing the website requires login again.
+
+### Input and private configuration
+
+I validate DTO fields, nested arrays and numeric route IDs. TypeORM operations use parameters. My exception filter returns consistent errors without exposing raw SQL or credentials.
+
+I configure Helmet headers and restrict CORS to my frontend origin. Login is limited to 30 attempts per IP in 15 minutes; this in-memory limit resets at backend restart.
+
+I exclude private environment files, credential-filled collections, dependencies, logs and runtime data from Git and source submissions. My phpMyAdmin connection prompts for database credentials.
 
 ## 7. Backend Implementation
 
-### Catalog and inventory
+### Catalog and stock
 
-CatalogService manages products, suppliers, categories, locations, users, and settings. InventoryService validates products/locations, locks products in ascending ID order, creates balances as needed, checks resulting quantities, and persists movements. Intake adds units; sale and stock-out subtract positive requested units; manager adjustments permit signed deltas. Sale COGS and revenue use immutable snapshots.
+I use CatalogService for products, suppliers, categories, locations, users and settings. InventoryService validates products and locations, locks rows in a consistent order, checks stock and saves movements.
 
-Transfers decrement the source and increment the destination in a single transaction. Source and destination must differ. Operation keys reject duplicate submissions. Audit creation stores expected and counted quantities; posting rejects counts if inventory changed since the snapshot. Repeated posting is rejected.
+Intake adds units. Sales and stock-out subtract units. Manager adjustments accept signed quantities. I preserve transaction snapshots for reporting.
 
-### Purchasing
+### Transfers and audits
 
-PurchasingService supports draft creation/editing/deletion, submission, manager approval, cancellation before receipt, and partial/full receiving. Products must belong to the selected supplier. Order locks prevent competing receipts from over-receiving. Each receipt has a unique key and line history. All stock increases, received counts, receipt rows, and status changes commit together.
+I commit both sides of a transfer in one transaction. The source and destination must differ, and operation keys reject duplicate submissions.
+
+My audits store expected and counted quantities. Posting rejects a stale snapshot if stock changed after counting and rejects repeated posting.
+
+### Purchasing and receiving
+
+I support draft order creation, editing and deletion, submission, manager approval and partial/full receiving.
+
+I check that products belong to the selected supplier. Locks, outstanding-quantity checks and unique receipt keys prevent duplicate or excessive receiving. Stock, receipt history and order status commit together.
 
 ### Alerts and integrations
 
-The minute scheduler and post-stock refresh detect low stock using total units across locations. Unresolved alerts are updated rather than duplicated and resolve automatically when stock recovers. Automatic draft purchase orders are suppressed while an active order already covers the product.
+My scheduler checks total stock across locations. It updates unresolved alerts rather than duplicating them and resolves them when stock recovers. It suppresses another automatic draft while an active order covers the product.
 
-Urgent notifications are queued transactionally. The worker atomically claims each pending attempt, then calls Twilio outside inventory transactions. Mock mode records `mocked` and never sends SMS. Live mode records provider acceptance or failure. Delivery callbacks are not implemented. Interrupted sends require manager review before retry because the provider may already have accepted them.
+I queue urgent notifications after stock commits. Mock mode sends no SMS. Live mode can record provider acceptance or failure, but I have not verified actual delivery. Delivery callbacks are not implemented.
 
-Report files are saved locally. S3 mode attempts encrypted upload and records fallback on failure. Authenticated downloads pass through the backend; no bucket is made public.
+### Reports
 
-### Reporting methodology
+I reconstruct historical quantities from movements and value them using standard cost at generation. Sales COGS uses stored movement cost. Turnover uses mean opening/closing inventory value; a zero denominator returns null.
 
-Report dates use the configured business timezone (default Asia/Manila), converted to UTC boundaries. MySQL connections explicitly set their session timezone to UTC. Reports reconstruct historical opening/closing quantities from the movement ledger and value those quantities using product standard cost at generation. Period sale COGS sums sold units times stored movement unit cost. Turnover equals COGS divided by mean opening/closing inventory value; a zero denominator returns null. These operational reports are not FIFO or financial statements.
+I support valuation, turnover and audit reports with date and optional location filters. Downloads are JSON files containing methodology, period, timezone, rows and totals. These are operational reports rather than FIFO financial statements.
 
-Manual generation accepts valuation, turnover, or audit reports and optional location. Audit downloads include the period's movement rows, including physical-count adjustments. Monthly generation checks hourly on the first business-local day and generates missing prior-month reports. Downloads are JSON with methodology, rows, summary, timezone, and period.
+I save files locally by default. S3 mode is configurable, but I have not verified live permissions or uploads. My monthly job checks for missing prior-month reports on the first business-local day.
 
 ## 8. API Testing and Validation
 
-Both TypeScript builds passed. Six domain tests passed. The enabled real-MySQL integration test passed with 110 recorded HTTP requests plus concurrent request assertions. It tested complete Products/Suppliers CRUD, user roles/deactivation, JWT rejection, stock intake/sales/out/adjustment, duplicate keys, atomic transfers, audit stale-count rejection, PO editing/approval/partial/full receiving, duplicate/over-receiving, low-stock suppression/resolution, automatic draft suppression, mocked SMS retries, report downloads, and exact financial totals. Direct SQL verified persisted balances. A further 55 HTTP checks passed against the Lab 04-06 contract, including field mappings, partial updates, stock/sale atomicity, actor identity, header-first orders, and secure account provisioning. The November 28 recheck passed all nine tests with no skips, including a new Postman export regression test.
+I include recorded automated evidence so my results can be checked. Both application builds passed. My original API suite recorded 110 HTTP checks; the lab suite recorded another 55.
 
-The reporting test exposed a MySQL session-timezone mismatch. Connection initialization was corrected, and the full suite then passed with expected COGS, sales revenue, and closing stock. See `api-test-evidence.json` for actual method/path/status evidence and `VALIDATION.md` for limits.
+A later full run passed all 10 tests then present with no skips. The additional module coverage check passed separately, and my guided module workflows passed 106 HTTP checks against the isolated test database.
 
-The Postman collection is exported and contains all endpoints, but a manual Postman UI run and representative Postman screenshots remain student verification tasks. Browser automation was unavailable; visual responsiveness, physical camera scanning, and handheld scanner hardware have not been verified. Live Twilio/S3 and unattended month-boundary execution remain unverified. These are not presented as passed checks.
+### My Products recording sequence
+
+I verified the Products collection using the official Newman/Postman runtime: 12 requests, 18 assertions and zero failures.
+
+The checks covered login, current-user access, supplier setup, product creation, visible price changes, preserved cost after PATCH, deletion and cleanup. The final GET correctly returned 404.
+
+I keep the sample product inactive to avoid normal stock automation before deletion. In phpMyAdmin, I can inspect its ID after POST, PUT and PATCH, then confirm it is absent after DELETE.
+
+### Problems corrected during verification
+
+My reporting tests exposed a MySQL timezone mismatch. UTC session initialization corrected the calculation, and the expected totals then passed.
+
+My collection used Intl, which was unavailable in the Postman sandbox. I replaced it with UTC+08 date arithmetic and verified the corrected sequence in Newman. I do not treat a response alone as proof that pre-request scripts passed.
+
+### What I still need to complete
+
+I still need to capture representative manual Postman screenshots, record my narration, test the video sharing link and add it to the cover. I also need to rehearse my separate live presentation.
+
+I have not verified scanner hardware, full visual/device accessibility, live Twilio delivery, live S3 storage, external HTTPS or unattended month-boundary execution. Newman evidence is not a claim of automated testing through the VS Code extension UI.
 
 ## 9. Conclusion
 
-SmartShelf implements the required backend stack, authentication, relational database, complete business CRUD modules, and more than 20 endpoints. It extends the Lab 03 design into transactional inventory, purchasing, audit, alert, and reporting workflows with a responsive React client. The architecture separates validation, business rules, persistence, and external integrations, making request flow explainable during the defense.
+I developed a working local SmartShelf prototype that connects React to a NestJS, TypeORM and MySQL backend. My system provides protected inventory, supplier, purchasing, audit and reporting workflows while retaining the purpose of my original proposal.
 
-The source repository is https://github.com/loeri1/SmartShelf (public). Remaining student tasks are genuine incremental development history, recording and sharing the narrated video, inserting its working cover link, collecting Postman screenshots, manual browser/hardware validation, preparing the final presentation, and submitting through Google Classroom. The initial commit captures the existing implementation; it does not reconstruct earlier lab development. Future improvements include delivery callbacks, distributed job coordination, dedicated supplier priorities, multi-line POS invoices, financial-grade costing, and additional UI accessibility testing.
+My Products demonstration traces a request through the controller, service and repository to MySQL, then back as a response. Visible changes and recorded tests help me explain the interface behavior and stored data.
 
-## 10. References
+My public repository has eight verified genuine commits, exceeding the minimum five. I still need to finish the recording, screenshots, manual checks and presentation before submitting all course deliverables.
 
-- ITEC 116, `09_Final_Project_Student_Copy (1).pdf`, supplied final-project guidelines, pp. 1-9.
-- Gerald T. Cuario, `Cuario_Gerald_LabAct#03 (1).pdf`, supplied three-page handwritten proposal and architecture.
-- Gerald T. Cuario, `Caurio_Gerald_Activity04.pdf`, supplied four-page data design and ERD.
-- Gerald T. Cuario, `SmartShelf_Laboratory_05_REST_API_Design.pdf`, supplied fifteen-page API specification.
-- Gerald T. Cuario, `Cuario_Gerald_Activity06.pdf`, supplied two-page authentication/security design.
-- NestJS documentation: https://docs.nestjs.com/
-- TypeORM transactions: https://typeorm.io/docs/advanced-topics/transactions/
-- MySQL 8.4 manual: https://dev.mysql.com/doc/refman/8.4/en/
-- React documentation: https://react.dev/
-- Twilio Messages API: https://www.twilio.com/docs/messaging/api/message-resource
-- AWS SDK for JavaScript v3 S3 examples: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/javascript_s3_code_examples.html
+For future work, I would improve delivery callbacks, coordination across backend instances, supplier prioritization, multi-line sales and accessibility testing.
 
-## 11. Appendix
+## 10. Appendix
 
-- `REQUIREMENTS-RECHECK.md`: November 28 audit, corrected test/export gaps, and remaining submission tasks.
+I include the complete endpoint inventory, data dictionary, sanitized test evidence and a concise summary of my lab alignment. I exclude private credentials and JWT values.
 
-- `LAB-ALIGNMENT.md`: final-project and Labs 03-06 comparison, field mapping, and implementation decisions.
-- `lab-api-test-evidence.json`: actual Lab 04-06 API verification.
-
-- `API.md`, `openapi.json`, `response-examples.json`: endpoint and request/response reference.
-- `ARCHITECTURE.md`: diagrams and request trace.
-- `DATA-DICTIONARY.md`: entity/key reference and export rules.
-- `VALIDATION.md`, `api-test-evidence.json`: actual checks and verification gaps.
-- `DEMO-AND-PRESENTATION.md`: narrated video script, slide outline, and Q&A.
-- `COMPLIANCE.md`: requirement-by-requirement status and student checklist.
-- `../postman/`: collection and private-environment template.
-- `../database/smartshelf.sql`: actual sanitized demo export.
+My accompanying source documentation contains API.md, ARCHITECTURE.md, DATA-DICTIONARY.md and VALIDATION.md. My public recording collection is SmartShelf_PRODUCTS_ONLY.postman_collection.json; the private credential-filled copy stays local.

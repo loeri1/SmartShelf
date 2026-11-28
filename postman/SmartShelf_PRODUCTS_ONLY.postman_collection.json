@@ -1,0 +1,773 @@
+{
+  "info": {
+    "name": "SmartShelf - Products ONLY - Start to Finish",
+    "schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+    "_postman_id": "4e98eb9d-90c1-42ad-a350-6abef94473a2",
+    "description": "Run the entire single folder: login, connection check, setup, POST/GET/PUT/PATCH/DELETE and cleanup. No reference alternatives. One iteration. Expected final GET 404 is a passing deletion check."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3001/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "runId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "supplierId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "barcode",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "locationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "destinationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderItemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "auditId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "deleteSupplierId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "deleteProductId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "today",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newUserPassword",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [],
+  "item": [
+    {
+      "name": "Products demo - run ALL 12 requests",
+      "id": "51aec0b0-fd60-4de6-b95b-b9ae8f41fa62",
+      "item": [
+        {
+          "name": "01 LOGIN as manager",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.collectionVariables.set('token','');",
+                  "pm.collectionVariables.set('runId','');",
+                  "pm.collectionVariables.set('supplierId','');",
+                  "pm.collectionVariables.set('productId','');",
+                  "pm.collectionVariables.set('barcode','');",
+                  "pm.collectionVariables.set('categoryId','');",
+                  "pm.collectionVariables.set('locationId','');",
+                  "pm.collectionVariables.set('destinationId','');",
+                  "pm.collectionVariables.set('orderId','');",
+                  "pm.collectionVariables.set('orderItemId','');",
+                  "pm.collectionVariables.set('auditId','');",
+                  "pm.collectionVariables.set('deleteSupplierId','');",
+                  "pm.collectionVariables.set('deleteProductId','');",
+                  "pm.collectionVariables.set('runId',String(Date.now()));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "if(pm.response.code!==200 && pm.execution) pm.execution.setNextRequest(null);",
+                  "if(pm.response.code===200){const token=pm.response.json().accessToken;pm.test('Login returned a token',()=>pm.expect(typeof token).to.eql('string'));if(!token)throw new Error('Login response is missing accessToken');pm.collectionVariables.set('token',token);}",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "id": "6195c199-b9dc-4852-a8ad-3bf4e2959b9d",
+          "response": []
+        },
+        {
+          "name": "02 GET current user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "}",
+                  "{",
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "if(pm.response.code!==200 && pm.execution) pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "id": "1d25ec19-c017-4b7b-ac5c-fa45b33e7fc7",
+          "response": []
+        },
+        {
+          "id": "8d0add68-3b79-4bfd-a757-21b5592e00fd",
+          "name": "03 SETUP create dedicated supplier",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/suppliers",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Product Demo Supplier {{runId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('runId'))throw new Error('Missing runId: run this module setup and create request first');",
+                  "}",
+                  "{",
+                  "pm.collectionVariables.set('runId',String(Date.now()));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 201',()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code<300)pm.collectionVariables.set('supplierId',pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f08e44df-cb58-45d3-a694-bdacb97b4a27",
+          "name": "04 POST create product - price 20",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"01 CREATED - DEMO PRODUCT {{runId}}\",\n  \"sku\": \"MOD-{{runId}}\",\n  \"barcode\": \"MODBC-{{runId}}\",\n  \"description\": \"POST - original description\",\n  \"unit\": \"piece\",\n  \"cost\": 10,\n  \"price\": 20,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": false,\n  \"supplierIds\": [\n    {{supplierId}}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('runId'))throw new Error('Missing runId: run this module setup and create request first');",
+                  "if(!pm.collectionVariables.get('supplierId'))throw new Error('Missing supplierId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 201',()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code<300)pm.collectionVariables.set('productId',pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "888ff88a-38d7-4d66-a388-2eeeda2d1f05",
+          "name": "05 GET verify price 20",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Price is 20',()=>pm.expect(Number(pm.response.json().price)).to.eql(20));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "44888e69-c231-4652-a07d-fb8da23ec80d",
+          "name": "06 PUT update product - price 99",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"02 PUT UPDATED - DEMO PRODUCT {{runId}}\",\n  \"sku\": \"MOD-{{runId}}\",\n  \"barcode\": \"MODBC-{{runId}}\",\n  \"description\": \"PUT - changed description\",\n  \"unit\": \"piece\",\n  \"cost\": 30,\n  \"price\": 99,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": false,\n  \"supplierIds\": [\n    {{supplierId}}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "if(!pm.collectionVariables.get('runId'))throw new Error('Missing runId: run this module setup and create request first');",
+                  "if(!pm.collectionVariables.get('supplierId'))throw new Error('Missing supplierId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "815b8e0f-6e16-4698-ad2a-c04ce65a7a97",
+          "name": "07 GET verify price 99",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('PUT price is 99',()=>pm.expect(Number(pm.response.json().price)).to.eql(99));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "716591ea-ff6e-479e-a000-12e6678118e5",
+          "name": "08 PATCH update name and price 149",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/v1/products/{{productId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"03 PATCH UPDATED - DEMO PRODUCT {{runId}}\",\n  \"unitPrice\": 149\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "if(!pm.collectionVariables.get('runId'))throw new Error('Missing runId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('PATCH price is 149',()=>pm.expect(Number(pm.response.json().unitPrice)).to.eql(149));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f001b056-726b-48b6-a8b8-9416227e8dc5",
+          "name": "09 GET verify price 149 and cost 30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Price is 149',()=>pm.expect(Number(pm.response.json().price)).to.eql(149));",
+                  "pm.test('Cost stays 30',()=>pm.expect(Number(pm.response.json().cost)).to.eql(30));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "00af3b9a-04fe-4946-ae78-b9f20c4bf5db",
+          "name": "10 DELETE demo product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "07da154a-d983-4588-a921-62c11db085e5",
+          "name": "11 GET confirm deletion - expected 404",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('productId'))throw new Error('Missing productId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 404',()=>pm.response.to.have.status(404));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "47bb51b3-3ade-42d3-abf0-7f1d05d1b502",
+          "name": "12 CLEANUP delete dedicated supplier",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/suppliers/{{supplierId}}",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "const t=pm.collectionVariables.get('token');if(!t)throw new Error('Send 00 LOGIN first');pm.variables.set('token',t);pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t});",
+                  "if(!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+                  "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
+                  "if(!pm.collectionVariables.get('supplierId'))throw new Error('Missing supplierId: run this module setup and create request first');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

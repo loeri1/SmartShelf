@@ -31,6 +31,8 @@ Revalidated November 27, 2026 (Asia/Taipei). Original implementation validation 
 
 ## Verification still required
 
+Latest Products recording demonstration: official Newman runtime passed 12 requests and 18 assertions with zero failures. It verified login, current-user access, supplier setup, product prices 20/99/149, preserved cost after PATCH, deletion, intentional final 404 and supplier cleanup. Sanitized output is in products-demo-evidence.json. The earlier VM helper supplied Intl, masking its absence in the real Postman sandbox; date scripts now use UTC+08 arithmetic. This is command-line runtime evidence, not an automated VS Code extension UI run.
+
 Authorization recheck November 28: corrected the guided collections to declare bearer auth per protected request and explicitly populate the header from the saved token. Earlier helper runs supplied authentication independently and therefore did not verify import inheritance. The helper now reads each request's declared auth and executes its pre-request header script. Both v2.1 and v2.0 collections passed all 51 requests (102 HTTP checks total), including login/current user and the intentional no-token rejection. Manual extension verification remains pending.
 
 Ordered Postman workflow added November 28: `SmartShelf_COMPLETE_Ordered_Testing.postman_collection.json` passed all 51 saved requests/scripts against the isolated test API, covering 35 unique method/path endpoints. Assertions include stock arithmetic, completed order status and archived sample status. Both export regression tests and official schema validation passed. See `postman/START-HERE.md` for manual import/run instructions; this automated run does not claim a Postman application UI run.

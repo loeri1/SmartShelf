@@ -1,0 +1,111 @@
+{
+  "recordedAt": "2026-11-28T13:19:21.443Z",
+  "runner": "Newman / official Postman runtime",
+  "requests": 12,
+  "assertions": 18,
+  "failures": 0,
+  "evidence": [
+    {
+      "name": "01 LOGIN as manager",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "name": "02 GET current user",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "name": "03 SETUP create dedicated supplier",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "name": "04 POST create product - price 20",
+      "method": "POST",
+      "status": 201,
+      "product": {
+        "id": 17,
+        "name": "01 CREATED - DEMO PRODUCT 1795871960500",
+        "price": "20.00",
+        "cost": "10.00",
+        "active": false
+      }
+    },
+    {
+      "name": "05 GET verify price 20",
+      "method": "GET",
+      "status": 200,
+      "product": {
+        "id": 17,
+        "name": "01 CREATED - DEMO PRODUCT 1795871960500",
+        "price": "20.00",
+        "cost": "10.00",
+        "active": false
+      }
+    },
+    {
+      "name": "06 PUT update product - price 99",
+      "method": "PUT",
+      "status": 200,
+      "product": {
+        "id": 17,
+        "name": "02 PUT UPDATED - DEMO PRODUCT 1795871960500",
+        "price": "99.00",
+        "cost": "30.00",
+        "active": false
+      }
+    },
+    {
+      "name": "07 GET verify price 99",
+      "method": "GET",
+      "status": 200,
+      "product": {
+        "id": 17,
+        "name": "02 PUT UPDATED - DEMO PRODUCT 1795871960500",
+        "price": "99.00",
+        "cost": "30.00",
+        "active": false
+      }
+    },
+    {
+      "name": "08 PATCH update name and price 149",
+      "method": "PATCH",
+      "status": 200,
+      "product": {
+        "productId": 17,
+        "productName": "03 PATCH UPDATED - DEMO PRODUCT 1795871960500",
+        "unitPrice": 149,
+        "unitCost": 30,
+        "isActive": false
+      }
+    },
+    {
+      "name": "09 GET verify price 149 and cost 30",
+      "method": "GET",
+      "status": 200,
+      "product": {
+        "id": 17,
+        "name": "03 PATCH UPDATED - DEMO PRODUCT 1795871960500",
+        "price": "149.00",
+        "cost": "30.00",
+        "active": false
+      }
+    },
+    {
+      "name": "10 DELETE demo product",
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "name": "11 GET confirm deletion - expected 404",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "name": "12 CLEANUP delete dedicated supplier",
+      "method": "DELETE",
+      "status": 200
+    }
+  ]
+}

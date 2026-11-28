@@ -437,7 +437,7 @@ async function main() {
           type: "text/javascript",
           exec: [
             "if(pm.info.requestName==='03 Create supplier'||!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
-            "pm.collectionVariables.set('today',new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));",
+            "pm.collectionVariables.set('today',new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10));",
           ],
         },
       },
