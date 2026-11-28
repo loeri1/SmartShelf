@@ -28,6 +28,8 @@ import {
   SquarePen,
   Trash2,
   MoreHorizontal,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import "./styles.css";
 
@@ -1991,6 +1993,24 @@ function App() {
   );
 }
 
+function PasswordInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <span className="password-field">
+      <input {...props} type={visible ? "text" : "password"} />
+      <button
+        type="button"
+        className="password-toggle"
+        aria-label={visible ? "Hide password" : "Show password"}
+        aria-pressed={visible}
+        disabled={props.disabled}
+        onClick={() => setVisible((value) => !value)}
+      >
+        {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+      </button>
+    </span>
+  );
+}
 function Login({
   onLogin,
 }: {
@@ -2068,9 +2088,8 @@ function Login({
             </label>
             <label>
               Password
-              <input
+              <PasswordInput
                 name="password"
-                type="password"
                 autoComplete="current-password"
                 placeholder="Enter your password"
                 required
