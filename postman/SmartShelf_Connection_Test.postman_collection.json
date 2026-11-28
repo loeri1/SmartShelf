@@ -1,38 +1,103 @@
 {
   "info": {
-    "_postman_id": "a842ede5-7f04-4afc-8080-dd54de7d3b9c",
     "name": "SmartShelf - Connection Test",
-    "description": "Minimal import: select the configured SmartShelf environment, start SmartShelf, send Login, then Current user.",
+    "description": "Run 01 through 11 in order. Inactive sample products avoid scheduled alerts; existing history is preserved.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://127.0.0.1:3001/api",
-      "type": "string"
+      "value": "http://127.0.0.1:3001/api"
     },
     {
       "key": "token",
-      "value": "",
-      "type": "string"
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "supplierId",
+      "value": ""
+    },
+    {
+      "key": "locationId",
+      "value": ""
+    },
+    {
+      "key": "destinationId",
+      "value": ""
+    },
+    {
+      "key": "orderItemId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "auditId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "alertId",
+      "value": ""
+    },
+    {
+      "key": "notificationId",
+      "value": ""
+    },
+    {
+      "key": "reportId",
+      "value": ""
+    },
+    {
+      "key": "barcode",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(pm.info.requestName==='03 Create supplier'||!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+          "pm.collectionVariables.set('today',new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));"
+        ]
+      }
     }
   ],
   "item": [
     {
-      "id": "68fe9b89-1ef3-4e05-91ca-67f78adb7acf",
       "name": "01 Login",
       "request": {
         "method": "POST",
-        "auth": {
-          "type": "noauth"
-        },
         "header": [
           {
             "key": "Content-Type",
-            "value": "application/json",
-            "type": "text"
+            "value": "application/json"
           }
         ],
+        "auth": {
+          "type": "noauth"
+        },
         "url": {
           "raw": "{{baseUrl}}/auth/login",
           "host": [
@@ -53,35 +118,24 @@
           }
         }
       },
-      "response": [],
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Login succeeds',function(){pm.response.to.have.status(200);});",
-              "if(pm.response.code===200){pm.collectionVariables.set('token',pm.response.json().accessToken);}"
+              "pm.test('Expected status', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('token', pm.response.json().accessToken);"
             ]
           }
         }
-      ]
+      ],
+      "id": "bee6b450190a35c6f5a7a5eab688524f"
     },
     {
-      "id": "16d85d22-1f23-431c-a644-a612249bdb1a",
       "name": "02 Current user",
       "request": {
         "method": "GET",
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/auth/me",
@@ -94,18 +148,18 @@
           ]
         }
       },
-      "response": [],
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Protected request succeeds',function(){pm.response.to.have.status(200);});"
+              "pm.test('Expected status', () => pm.response.to.have.status(200));"
             ]
           }
         }
-      ]
+      ],
+      "id": "2186b14daf6b4cd5b536168ce24a4a22"
     }
   ]
 }

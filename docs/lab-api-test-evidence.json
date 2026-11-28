@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-27T01:42:12.119Z",
+  "recordedAt": "2026-11-28T00:41:20.734Z",
   "requests": 55,
   "evidence": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "method": "PATCH",
-      "path": "v1/users/18",
+      "path": "v1/users/21",
       "status": 200
     },
     {
@@ -39,12 +39,12 @@
     },
     {
       "method": "GET",
-      "path": "v1/suppliers/18",
+      "path": "v1/suppliers/22",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "v1/suppliers/18",
+      "path": "v1/suppliers/22",
       "status": 200
     },
     {
@@ -59,27 +59,27 @@
     },
     {
       "method": "GET",
-      "path": "products/32",
+      "path": "products/38",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "v1/products?search=1795743727901lab",
+      "path": "v1/products?search=1795826476220lab",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "v1/products/32",
+      "path": "v1/products/38",
       "status": 200
     },
     {
       "method": "PUT",
-      "path": "v1/products/32",
+      "path": "v1/products/38",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "v1/products/32",
+      "path": "v1/products/38",
       "status": 200
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "method": "PATCH",
-      "path": "v1/products/32",
+      "path": "v1/products/38",
       "status": 400
     },
     {
@@ -114,17 +114,17 @@
     },
     {
       "method": "GET",
-      "path": "v1/stock-movements?productId=32",
+      "path": "v1/stock-movements?productId=38",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "v1/inventory?productId=32",
+      "path": "v1/inventory?productId=38",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "v1/inventory/32",
+      "path": "v1/inventory/38",
       "status": 200
     },
     {
@@ -149,12 +149,12 @@
     },
     {
       "method": "GET",
-      "path": "v1/sales?productId=32",
+      "path": "v1/sales?productId=38",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "v1/inventory/32",
+      "path": "v1/inventory/38",
       "status": 200
     },
     {
@@ -164,7 +164,7 @@
     },
     {
       "method": "PATCH",
-      "path": "v1/purchase-orders/37",
+      "path": "v1/purchase-orders/43",
       "status": 409
     },
     {
@@ -174,7 +174,7 @@
     },
     {
       "method": "GET",
-      "path": "v1/purchase-order-items?purchaseOrderId=37",
+      "path": "v1/purchase-order-items?purchaseOrderId=43",
       "status": 200
     },
     {
@@ -184,12 +184,12 @@
     },
     {
       "method": "GET",
-      "path": "v1/purchase-orders/37",
+      "path": "v1/purchase-orders/43",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "v1/purchase-orders/37",
+      "path": "v1/purchase-orders/43",
       "status": 200
     },
     {
@@ -199,17 +199,17 @@
     },
     {
       "method": "PATCH",
-      "path": "v1/purchase-orders/37",
+      "path": "v1/purchase-orders/43",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "v1/purchase-orders/37",
+      "path": "v1/purchase-orders/43",
       "status": 409
     },
     {
       "method": "GET",
-      "path": "v1/inventory/32",
+      "path": "v1/inventory/38",
       "status": 200
     },
     {
@@ -219,17 +219,17 @@
     },
     {
       "method": "GET",
-      "path": "v1/sales?productId=32",
+      "path": "v1/sales?productId=38",
       "status": 200
     },
     {
       "method": "DELETE",
-      "path": "v1/products/32",
+      "path": "v1/products/38",
       "status": 409
     },
     {
       "method": "DELETE",
-      "path": "v1/suppliers/18",
+      "path": "v1/suppliers/22",
       "status": 409
     },
     {
@@ -239,12 +239,12 @@
     },
     {
       "method": "DELETE",
-      "path": "v1/products/36",
+      "path": "v1/products/42",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "v1/products/36",
+      "path": "v1/products/42",
       "status": 404
     },
     {
@@ -254,12 +254,12 @@
     },
     {
       "method": "DELETE",
-      "path": "v1/suppliers/20",
+      "path": "v1/suppliers/24",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "v1/users/18",
+      "path": "v1/users/21",
       "status": 200
     },
     {

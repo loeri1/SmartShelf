@@ -10,7 +10,7 @@
     "db:seed": "tsc && node dist/cli.js seed",
     "db:export": "tsc && node dist/cli.js export",
     "test": "node --test test/*.test.cjs",
-    "test:api": "node --test test/api.test.cjs"
+    "test:api": "node --test test/api.test.cjs test/lab-api.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",

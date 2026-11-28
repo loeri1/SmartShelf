@@ -31,6 +31,8 @@ Revalidated November 27, 2026 (Asia/Taipei). Original implementation validation 
 
 ## Verification still required
 
+Rechecked November 28, 2026: both production builds passed; all 9 tests passed with no skips on the separate test database (110 original API checks, 55 lab API checks, six domain tests and one Postman export regression). The committed export generator now refreshes every import variant; its regression test detects stale exports and loss of the inactive-product deletion safeguard. See REQUIREMENTS-RECHECK.md for remaining course requirements.
+
 - Manual website visual/accessibility testing and real device responsiveness: browser automation was unavailable.
 - Camera BarcodeDetector and handheld scanner hardware.
 - Live Twilio acceptance/delivery and AWS S3 permissions/network behavior with the student's own credentials.

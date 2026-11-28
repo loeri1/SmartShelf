@@ -102,7 +102,7 @@ def heading(text):
 story=[]
 story += [Spacer(1,52),p('ITEC 116 / INDIVIDUAL FINAL PROJECT','SmallCustom'),Spacer(1,32),p('SmartShelf','CoverTitle'),p('Cloud-Based Retail<br/>Inventory Management System','CoverSub'),p('Systems Integration Backend Prototype','H2Custom'),Spacer(1,15),table([['PREPARED BY','COURSE'],['Gerald T. Cuario','IT Elective 4 - Systems Integration and Architecture 2'],['Instructor','John Vincent A. Dallego, MIT']],[175,308]),Spacer(1,28),p('NestJS / TypeORM / MySQL / JWT / React','H2Custom'),p('Updated November 28, 2026 / Asia/Taipei','SmallCustom'),Spacer(1,25),p('Submission links','H2Custom'),p('GitHub repository: https://github.com/loeri1/SmartShelf (public).'),p('Narrated video: PENDING - record, upload, and insert a tested sharing link.'),Spacer(1,20),p('Local implementation and automated API evidence are included. Live external services, manual browser/Postman verification, meaningful Git history, the narrated recording, and presentation remain student tasks.','SmallCustom'),PageBreak()]
 story.append(p('Contents','H1Custom'))
-toc=TableOfContents();toc.levelStyles=[ParagraphStyle('TOCEntryCustom',fontName='Body',fontSize=10,leading=18,textColor=INK,spaceBefore=6,leftIndent=0,firstLineIndent=0)]
+toc=TableOfContents();toc.levelStyles=[ParagraphStyle('TOCEntryCustom',fontName='Body',fontSize=10,leading=16,textColor=INK,spaceBefore=4,leftIndent=0,firstLineIndent=0)]
 story += [toc]
 
 def markdown_section(text):
@@ -151,6 +151,9 @@ story.append(table([['METHOD','REQUEST','STATUS']]+[[r['method'],r['path'],str(r
 story += [PageBreak(),heading('Appendix D. Labs 03-06 alignment'),p('The following comparison preserves the original system and explains field mappings, safe extensions, and remaining student tasks. All five supplied documents were read, including the scanned diagrams.')]
 alignment=(ROOT/'docs/LAB-ALIGNMENT.md').read_text(encoding='utf8')
 markdown_section(alignment[alignment.index('## Brief lab-by-lab analysis'):].replace('## ','### '))
+story += [PageBreak(),heading('Appendix E. Requirements recheck')]
+audit=(ROOT/'docs/REQUIREMENTS-RECHECK.md').read_text(encoding='utf8')
+markdown_section(audit[audit.index('The final-project guidelines'):].replace('## ','### '))
 
 doc=Doc(str(OUT),pagesize=(595,842),leftMargin=56,rightMargin=56,topMargin=66,bottomMargin=58,title='SmartShelf - Final Project Documentation',author='Gerald T. Cuario')
 doc.addPageTemplates([PageTemplate(id='standard',frames=Frame(56,58,483,718,id='body',leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0),onPage=chrome)])

@@ -457,6 +457,7 @@ async function main() {
     "postman/SmartShelf.postman_collection.json",
     JSON.stringify(collection, null, 2),
   );
+  require('./postman-exports.cjs').writeExports(collection);
   await fs.writeFile(
     "postman/SmartShelf.postman_environment.json",
     JSON.stringify(

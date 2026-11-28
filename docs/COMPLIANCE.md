@@ -2,6 +2,8 @@
 
 Sources: final-project guideline sections 2-7 and Cuario Lab 03 Parts A-D. Labs 04-06 have now been supplied and reviewed; see LAB-ALIGNMENT.md. No calendar deadline is invented.
 
+Latest audit: [REQUIREMENTS-RECHECK.md](REQUIREMENTS-RECHECK.md). November 28 recheck: production builds passed; 9 tests passed with no skips and 165 API checks. Test commands now include the lab suite, and Postman import variants have a reproducible generator and regression check.
+
 | Requirement | Implementation / evidence | Status |
 |---|---|---|
 | Carry forward Labs 04-06 | Eight core entities; 22 specified endpoints; JWT/role/error flow; lab API tests | Reconciled and tested |

@@ -1,32 +1,116 @@
 {
+  "info": {
+    "name": "SmartShelf - Fixed CRUD Demo",
+    "description": "Run 01 through 11 in order. Inactive sample products avoid scheduled alerts; existing history is preserved.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3001/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "supplierId",
+      "value": ""
+    },
+    {
+      "key": "locationId",
+      "value": ""
+    },
+    {
+      "key": "destinationId",
+      "value": ""
+    },
+    {
+      "key": "orderItemId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "auditId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "alertId",
+      "value": ""
+    },
+    {
+      "key": "notificationId",
+      "value": ""
+    },
+    {
+      "key": "reportId",
+      "value": ""
+    },
+    {
+      "key": "barcode",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(pm.info.requestName==='03 Create supplier'||!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+          "pm.collectionVariables.set('today',new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));"
+        ]
+      }
+    }
+  ],
   "item": [
     {
-      "id": "de7d1673-f467-48f2-8cb7-668cb4c46655",
       "name": "START HERE - login and complete CRUD demonstration",
       "item": [
         {
-          "id": "59b75d86-932a-41d0-95bb-c8f00c7ea3de",
           "name": "01 Login",
           "request": {
-            "url": {
-              "path": [
-                "auth",
-                "login"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/auth/login"
-            },
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
@@ -35,18 +119,12 @@
                   "language": "json"
                 }
               }
-            },
-            "auth": {
-              "type": "noauth",
-              "noauth": []
             }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "26f7d0c1-fd67-4c32-bbbe-53e43df3546f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(200));",
@@ -54,62 +132,57 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "bee6b450190a35c6f5a7a5eab688524f"
         },
         {
-          "id": "9346567b-4477-4c8f-9d56-399e461774a6",
           "name": "02 Current user",
           "request": {
+            "method": "GET",
+            "header": [],
             "url": {
-              "path": [
-                "auth",
-                "me"
-              ],
+              "raw": "{{baseUrl}}/auth/me",
               "host": [
                 "{{baseUrl}}"
               ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/auth/me"
-            },
-            "method": "GET"
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "c08cf26a-2e2f-4a82-a9c4-db89d605245c",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(200));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "2186b14daf6b4cd5b536168ce24a4a22"
         },
         {
-          "id": "1f284224-1b47-49df-b2a0-48931fe20618",
           "name": "03 Create supplier",
           "request": {
-            "url": {
-              "path": [
-                "suppliers"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/suppliers"
-            },
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Supplier {{runId}}\",\n  \"contactPerson\": \"Sample contact\",\n  \"email\": \"supplier@example.test\",\n  \"phone\": \"\",\n  \"address\": \"Sample address\",\n  \"active\": true\n}",
@@ -120,12 +193,10 @@
               }
             }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "df36db65-5167-427d-9476-981d440791cd",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(201));",
@@ -133,30 +204,28 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d57b646cd3d177c110a35f6e7799d7c3"
         },
         {
-          "id": "f56b74dc-c491-4268-8747-bb45f963348d",
           "name": "04 Create product",
           "request": {
-            "url": {
-              "path": [
-                "products"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products"
-            },
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": 100,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": false\n}",
@@ -167,12 +236,10 @@
               }
             }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "9bd67af5-0487-46f9-9217-934500e142f9",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(201));",
@@ -180,32 +247,29 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "589f6cbb766b5007e3cd2d08c696d453"
         },
         {
-          "id": "20de3555-d503-4295-8345-b6d410ea4c84",
           "name": "05 Read product",
           "request": {
+            "method": "GET",
+            "header": [],
             "url": {
-              "path": [
-                "products",
-                "{{productId}}"
-              ],
+              "raw": "{{baseUrl}}/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products/{{productId}}"
-            },
-            "method": "GET"
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "866c2ebf-95e0-4056-a892-0637209a59c1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(200));",
@@ -213,31 +277,29 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d22e5dfec7a8d28d292c8f880fcf1ec0"
         },
         {
-          "id": "4662aa53-4d17-4728-a3d9-465bcb8a7efa",
           "name": "06 Update product",
           "request": {
-            "url": {
-              "path": [
-                "products",
-                "{{productId}}"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products/{{productId}}"
-            },
+            "method": "PUT",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Updated Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": 100,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": false\n}",
@@ -248,173 +310,156 @@
               }
             }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "cea948fa-937a-4fc3-8cc5-4fc0d54fbfbe",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(200));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "3ef1f54eb0e59db42a56f3d5ce8fb064"
         },
         {
-          "id": "e5b063db-1c7f-4b83-bf16-4cce9c863fec",
           "name": "07 Delete unused product",
           "request": {
+            "method": "DELETE",
+            "header": [],
             "url": {
-              "path": [
-                "products",
-                "{{productId}}"
-              ],
+              "raw": "{{baseUrl}}/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products/{{productId}}"
-            },
-            "method": "DELETE"
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "e14736fd-0b5a-4646-b4f1-8def47a90633",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(200));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "1c549582ecd1ec6acafd73379dce692e"
         },
         {
-          "id": "ddb1f2e3-9435-4ccd-b2a9-db0ba32709c2",
           "name": "08 Confirm deleted",
           "request": {
+            "method": "GET",
+            "header": [],
             "url": {
-              "path": [
-                "products",
-                "{{productId}}"
-              ],
+              "raw": "{{baseUrl}}/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products/{{productId}}"
-            },
-            "method": "GET"
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "8fc0e1f9-c4b0-4251-be4f-f389fd98e87f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(404));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "e9b5a44e701034553cf414fdf4edeee8"
         },
         {
-          "id": "53f2e2e0-7892-4512-a84e-ee701f2e0e8e",
           "name": "09 Delete unused supplier",
           "request": {
+            "method": "DELETE",
+            "header": [],
             "url": {
-              "path": [
-                "suppliers",
-                "{{supplierId}}"
-              ],
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
               "host": [
                 "{{baseUrl}}"
               ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/suppliers/{{supplierId}}"
-            },
-            "method": "DELETE"
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "bfbaa66a-0c32-4934-965f-bce8a908a29d",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(200));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "55476e73897b26b40cb86b763e8a9307"
         },
         {
-          "id": "4c1d4fb0-b811-47e6-9eca-5571ee9ba72f",
           "name": "10 Protected route without JWT",
           "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
             "url": {
-              "path": [
-                "products"
-              ],
+              "raw": "{{baseUrl}}/products",
               "host": [
                 "{{baseUrl}}"
               ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products"
-            },
-            "method": "GET",
-            "auth": {
-              "type": "noauth",
-              "noauth": []
+              "path": [
+                "products"
+              ]
             }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "ef74c60e-1851-4486-9892-8e567e7521f7",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(401));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "e5184ba5c7a245bd724ac28adc7d0759"
         },
         {
-          "id": "7bf87acf-a40f-4cd8-ace4-3e484846bb86",
           "name": "11 Invalid product input",
           "request": {
-            "url": {
-              "path": [
-                "products"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [],
-              "raw": "{{baseUrl}}/products"
-            },
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": -1,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": true\n}",
@@ -425,123 +470,21 @@
               }
             }
           },
-          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
-                "id": "441d392a-75e6-46d1-8350-10be50e3d4b5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Expected status', () => pm.response.to.have.status(400));"
                 ]
               }
             }
-          ]
+          ],
+          "id": "be2de9f52f81e4baa8832e7d2c3199b3"
         }
       ],
-      "event": []
+      "id": "7f26d8a46cd95f2682a419f741e81306"
     }
-  ],
-  "auth": {
-    "type": "bearer",
-    "bearer": [
-      {
-        "type": "string",
-        "value": "{{token}}",
-        "key": "token"
-      }
-    ]
-  },
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "id": "1e4c5e58-ec74-4d27-9314-a686b2f0101c",
-        "type": "text/javascript",
-        "exec": [
-          "if(pm.info.requestName==='03 Create supplier'||!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
-          "pm.collectionVariables.set('today',new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));"
-        ]
-      }
-    }
-  ],
-  "variable": [
-    {
-      "type": "any",
-      "value": "http://127.0.0.1:3001/api",
-      "key": "baseUrl"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "token"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "productId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "supplierId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "locationId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "destinationId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "orderItemId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "orderId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "auditId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "userId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "alertId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "notificationId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "reportId"
-    },
-    {
-      "type": "any",
-      "value": "",
-      "key": "barcode"
-    }
-  ],
-  "info": {
-    "_postman_id": "f616b0de-78e8-40e0-bca6-23edf612569c",
-    "name": "SmartShelf - Fixed CRUD Demo",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Fresh, inactive sample product for complete CRUD. Run 01 through 11 in order. Existing products and their history are not deleted."
-  }
+  ]
 }

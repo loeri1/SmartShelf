@@ -134,7 +134,7 @@ Manual generation accepts valuation, turnover, or audit reports and optional loc
 
 ## 8. API Testing and Validation
 
-Both TypeScript builds passed. Six domain tests passed. The enabled real-MySQL integration test passed with 110 recorded HTTP requests plus concurrent request assertions. It tested complete Products/Suppliers CRUD, user roles/deactivation, JWT rejection, stock intake/sales/out/adjustment, duplicate keys, atomic transfers, audit stale-count rejection, PO editing/approval/partial/full receiving, duplicate/over-receiving, low-stock suppression/resolution, automatic draft suppression, mocked SMS retries, report downloads, and exact financial totals. Direct SQL verified persisted balances. A further 55 HTTP checks passed against the Lab 04-06 contract, including field mappings, partial updates, stock/sale atomicity, actor identity, header-first orders, and secure account provisioning. All eight enabled tests passed.
+Both TypeScript builds passed. Six domain tests passed. The enabled real-MySQL integration test passed with 110 recorded HTTP requests plus concurrent request assertions. It tested complete Products/Suppliers CRUD, user roles/deactivation, JWT rejection, stock intake/sales/out/adjustment, duplicate keys, atomic transfers, audit stale-count rejection, PO editing/approval/partial/full receiving, duplicate/over-receiving, low-stock suppression/resolution, automatic draft suppression, mocked SMS retries, report downloads, and exact financial totals. Direct SQL verified persisted balances. A further 55 HTTP checks passed against the Lab 04-06 contract, including field mappings, partial updates, stock/sale atomicity, actor identity, header-first orders, and secure account provisioning. The November 28 recheck passed all nine tests with no skips, including a new Postman export regression test.
 
 The reporting test exposed a MySQL session-timezone mismatch. Connection initialization was corrected, and the full suite then passed with expected COGS, sales revenue, and closing stock. See `api-test-evidence.json` for actual method/path/status evidence and `VALIDATION.md` for limits.
 
@@ -161,6 +161,8 @@ The source repository is https://github.com/loeri1/SmartShelf (public). Remainin
 - AWS SDK for JavaScript v3 S3 examples: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/javascript_s3_code_examples.html
 
 ## 11. Appendix
+
+- `REQUIREMENTS-RECHECK.md`: November 28 audit, corrected test/export gaps, and remaining submission tasks.
 
 - `LAB-ALIGNMENT.md`: final-project and Labs 03-06 comparison, field mapping, and implementation decisions.
 - `lab-api-test-evidence.json`: actual Lab 04-06 API verification.
