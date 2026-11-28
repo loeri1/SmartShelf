@@ -14,6 +14,17 @@ test('Guided collection has 20+ distinct endpoints and matches its generator', (
   const endpoints = new Set(steps.map(i => i.request.method+' '+i.request.url.raw.split('?')[0].replace(/\{\{(?!baseUrl)[^}]+\}\}/g, ':id')));
   assert.equal(steps.length, 51);
   assert.equal(endpoints.size, 35);
+  for(const step of steps){
+    const publicRequest=step.name.startsWith('01 ')||step.name.startsWith('47 ');
+    assert.equal(step.request.auth.type,publicRequest?'noauth':'bearer');
+    if(!publicRequest)assert.ok(step.event.some(e=>e.listen==='prerequest'&&e.script.exec.some(line=>line.includes('headers.upsert'))));
+  }
+  const beforeMe=steps[1].event.find(e=>e.listen==='prerequest').script.exec.join('\n');
+  assert.throws(()=>vm.runInNewContext(beforeMe,{pm:{collectionVariables:{get:()=>''}}}),/Login as manager/);
+  const local=new Map(),headers=new Map();
+  vm.runInNewContext(beforeMe,{pm:{collectionVariables:{get:()=> 'test-token'},variables:{set:(k,v)=>local.set(k,v)},request:{headers:{upsert:h=>headers.set(h.key,h.value)}}}});
+  assert.equal(local.get('token'),'test-token');
+  assert.equal(headers.get('Authorization'),'Bearer test-token');
   const methods = new Set(steps.map(i => i.request.method));
   for (const method of ['GET','POST','PUT','PATCH','DELETE']) assert.ok(methods.has(method));
 });

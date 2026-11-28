@@ -24,6 +24,8 @@ It contains **51 numbered requests covering 35 distinct method/path endpoints**.
 
 JWT and IDs are saved automatically inside the collection; do not enter IDs manually. Login resets saved IDs and starts a fresh run. Use the initial **manager** account, since this workflow includes manager-only operations.
 
+Authorization correction: every protected request now explicitly uses Bearer Token and sets the Authorization header from the collection's saved token. A missing token stops the request with a message to run Login first. After importing this corrected file, send **01 Login as manager** (200), then **02 Read current user** (200). A local file change does not update an already imported collection; replace/reimport it and reopen requests from that collection, rather than using old request tabs.
+
 Run on sample/test data. The disposable CRUD product/supplier are deleted. The inventory sample is archived at the end; its balances, locations, audit, sale and purchase/receiving history remain for inspection. Existing records are not deliberately edited or deleted. Global automation settings are only read. Active sample inventory can participate in the system's normal automation while testing; mock SMS/local storage are recommended.
 
 If interrupted, restart from request 01 with one iteration. This creates a fresh sample and retains the earlier run's history. Do not repeat intake/receipt requests with the same run ID unless checking duplicate rejection.

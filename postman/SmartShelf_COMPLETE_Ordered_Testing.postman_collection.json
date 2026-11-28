@@ -156,7 +156,7 @@
                 "exec": [
                   "pm.test('Expected HTTP 200',()=>pm.response.to.have.status(200));",
                   "if(pm.response.code!==200 && pm.execution) pm.execution.setNextRequest(null);",
-                  "if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().accessToken);"
+                  "if(pm.response.code===200){const token=pm.response.json().accessToken;pm.test('Login returned a token',()=>pm.expect(typeof token).to.eql('string'));if(!token)throw new Error('Login response is missing accessToken');pm.collectionVariables.set('token',token);}"
                 ]
               }
             }
@@ -178,9 +178,31 @@
                 "me"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -221,6 +243,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Disposable Supplier {{runId}}\",\n  \"active\": true\n}",
@@ -232,6 +264,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -260,9 +304,31 @@
                 "suppliers"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -291,9 +357,31 @@
                 "{{deleteSupplierId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -329,6 +417,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Updated Supplier {{runId}}\",\n  \"active\": true\n}",
@@ -340,6 +438,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -374,6 +484,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Disposable Product {{runId}}\",\n  \"sku\": \"PMDEL-{{runId}}\",\n  \"barcode\": \"PMDELBC-{{runId}}\",\n  \"cost\": 10,\n  \"price\": 20,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": false,\n  \"supplierIds\": [\n    {{deleteSupplierId}}\n  ]\n}",
@@ -385,6 +505,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -413,9 +545,31 @@
                 "products"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -444,9 +598,31 @@
                 "{{deleteProductId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -482,6 +658,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Updated Product {{runId}}\",\n  \"sku\": \"PMDEL-{{runId}}\",\n  \"barcode\": \"PMDELBC-{{runId}}\",\n  \"cost\": 10,\n  \"price\": 20,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": false,\n  \"supplierIds\": [\n    {{deleteSupplierId}}\n  ]\n}",
@@ -493,6 +679,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -521,9 +719,31 @@
                 "{{deleteProductId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -552,9 +772,31 @@
                 "{{deleteProductId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -583,9 +825,31 @@
                 "{{deleteSupplierId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -614,9 +878,31 @@
                 "{{deleteSupplierId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -657,6 +943,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Inventory Supplier {{runId}}\"\n}",
@@ -668,6 +964,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -703,6 +1011,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Category {{runId}}\"\n}",
@@ -714,6 +1032,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -742,9 +1072,31 @@
                 "categories"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -779,6 +1131,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Warehouse {{runId}}\",\n  \"kind\": \"warehouse\"\n}",
@@ -790,6 +1152,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -825,6 +1199,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Store {{runId}}\",\n  \"kind\": \"store\"\n}",
@@ -836,6 +1220,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -864,9 +1260,31 @@
                 "locations"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -901,6 +1319,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Inventory Product {{runId}}\",\n  \"sku\": \"PMSTOCK-{{runId}}\",\n  \"barcode\": \"PMSTOCKBC-{{runId}}\",\n  \"cost\": 10,\n  \"price\": 20,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": true,\n  \"categoryId\": {{categoryId}},\n  \"supplierIds\": [\n    {{supplierId}}\n  ]\n}",
@@ -912,6 +1340,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -943,9 +1383,31 @@
                 "{{barcode}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -987,6 +1449,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"productId\": {{productId}},\n  \"locationId\": {{locationId}},\n  \"kind\": \"intake\",\n  \"quantity\": 20,\n  \"reason\": \"PMTEST initial intake\",\n  \"idempotencyKey\": \"pm-intake-{{runId}}\"\n}",
@@ -998,6 +1470,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1033,6 +1517,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"productId\": {{productId}},\n  \"locationId\": {{locationId}},\n  \"kind\": \"intake\",\n  \"quantity\": 20,\n  \"reason\": \"PMTEST initial intake\",\n  \"idempotencyKey\": \"pm-intake-{{runId}}\"\n}",
@@ -1044,6 +1538,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1079,6 +1585,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"productId\": {{productId}},\n  \"locationId\": {{locationId}},\n  \"kind\": \"sale\",\n  \"quantity\": 3,\n  \"reason\": \"PMTEST sale\",\n  \"idempotencyKey\": \"pm-sale-{{runId}}\"\n}",
@@ -1090,6 +1606,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1125,6 +1653,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"productId\": {{productId}},\n  \"locationId\": {{locationId}},\n  \"kind\": \"sale\",\n  \"quantity\": 999,\n  \"reason\": \"PMTEST initial intake\",\n  \"idempotencyKey\": \"pm-oversell-{{runId}}\"\n}",
@@ -1136,6 +1674,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1171,6 +1721,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"productId\": {{productId}},\n  \"sourceId\": {{locationId}},\n  \"destinationId\": {{destinationId}},\n  \"quantity\": 5,\n  \"reason\": \"PMTEST transfer\",\n  \"idempotencyKey\": \"pm-transfer-{{runId}}\"\n}",
@@ -1182,6 +1742,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1216,9 +1788,31 @@
                 }
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1255,9 +1849,31 @@
                 }
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1286,9 +1902,31 @@
                 "sales"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1323,6 +1961,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"locationId\": {{destinationId}},\n  \"reason\": \"PMTEST physical count\",\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"counted\": 4\n    }\n  ]\n}",
@@ -1334,6 +1982,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1362,9 +2022,31 @@
                 "audits"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1393,9 +2075,31 @@
                 "{{auditId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1432,6 +2136,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -1443,6 +2157,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1483,6 +2209,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"supplierId\": {{supplierId}},\n  \"locationId\": {{locationId}},\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"quantity\": 10,\n      \"unitCost\": 10\n    }\n  ]\n}",
@@ -1494,6 +2230,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1522,9 +2270,31 @@
                 "purchase-orders"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1553,9 +2323,31 @@
                 "{{orderId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1592,6 +2384,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"supplierId\": {{supplierId}},\n  \"locationId\": {{locationId}},\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"quantity\": 10,\n      \"unitCost\": 10\n    }\n  ]\n}",
@@ -1603,6 +2405,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1631,9 +2445,31 @@
                 "{{orderId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1671,6 +2507,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"submitted\"\n}",
@@ -1682,6 +2528,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1718,6 +2576,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"approved\"\n}",
@@ -1729,6 +2597,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1765,6 +2645,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"idempotencyKey\": \"pm-receipt-{{runId}}\",\n  \"items\": [\n    {\n      \"itemId\": {{orderItemId}},\n      \"quantity\": 10\n    }\n  ]\n}",
@@ -1776,6 +2666,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1805,9 +2707,31 @@
                 "receipts"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1836,9 +2760,31 @@
                 "{{orderId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1873,9 +2819,31 @@
                 "users"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1903,9 +2871,31 @@
                 "settings"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1973,6 +2963,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Inventory Product {{runId}}\",\n  \"sku\": \"PMSTOCK-{{runId}}\",\n  \"barcode\": \"PMSTOCKBC-{{runId}}\",\n  \"cost\": -1,\n  \"price\": 20,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": true,\n  \"categoryId\": {{categoryId}},\n  \"supplierIds\": [\n    {{supplierId}}\n  ]\n}",
@@ -1984,6 +2984,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -2012,9 +3024,31 @@
                 "{{productId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -2050,6 +3084,16 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"PMTEST Inventory Product {{runId}}\",\n  \"sku\": \"PMSTOCK-{{runId}}\",\n  \"barcode\": \"PMSTOCKBC-{{runId}}\",\n  \"cost\": 10,\n  \"price\": 20,\n  \"reorderThreshold\": 0,\n  \"targetStock\": 1,\n  \"active\": false,\n  \"categoryId\": {{categoryId}},\n  \"supplierIds\": [\n    {{supplierId}}\n  ]\n}",
@@ -2061,6 +3105,18 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -2089,9 +3145,31 @@
                 "{{productId}}"
               ]
             },
-            "header": []
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const savedToken=pm.collectionVariables.get('token');",
+                  "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+                  "pm.variables.set('token',savedToken);",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {

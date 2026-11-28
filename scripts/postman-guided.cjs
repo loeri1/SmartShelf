@@ -20,14 +20,20 @@ function buildGuided(source) {
     const item={name:`${String(++number).padStart(2,'0')} ${title}`,request:{method,
       url:{raw,host:['{{baseUrl}}'],path:pathname.split('/'),...(query?{query:query.split('&').map(q=>{const [key,value]=q.split('=');return {key,value};})}:{})},
       header:body?[{key:'Content-Type',value:'application/json'}]:[],
-      ...(noauth?{auth:{type:'noauth'}}:{}),
+      auth:noauth?{type:'noauth'}:{type:'bearer',bearer:[{key:'token',value:'{{token}}',type:'string'}]},
       ...(body?{body:{mode:'raw',raw:JSON.stringify(body,null,2).replace(/"\{\{(\w+Id)\}\}"/g,'{{$1}}'),options:{raw:{language:'json'}}}}:{})},
       event:[{listen:'test',script:{type:'text/javascript',exec:[`pm.test('Expected HTTP ${status}',()=>pm.response.to.have.status(${status}));`, `if(pm.response.code!==${status} && pm.execution) pm.execution.setNextRequest(null);`,...script]}}]};
+    if(!noauth) item.event.unshift({listen:'prerequest',script:{type:'text/javascript',exec:[
+      "const savedToken=pm.collectionVariables.get('token');",
+      "if(!savedToken) throw new Error('Send 01 Login as manager successfully first. A saved token is required.');",
+      "pm.variables.set('token',savedToken);",
+      "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+savedToken});"
+    ]}});
     items.push(item);return item;
   }
   const save=(key)=>[`if(pm.response.code<300) pm.collectionVariables.set('${key}',pm.response.json().id);`];
   const auth=folder('01 - START HERE - Login and connection');
-  const login=add(auth,'Login as manager','POST','/auth/login',{email:'{{email}}',password:'{{password}}'},200,["if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().accessToken);"],true);
+  const login=add(auth,'Login as manager','POST','/auth/login',{email:'{{email}}',password:'{{password}}'},200,["if(pm.response.code===200){const token=pm.response.json().accessToken;pm.test('Login returned a token',()=>pm.expect(typeof token).to.eql('string'));if(!token)throw new Error('Login response is missing accessToken');pm.collectionVariables.set('token',token);}"],true);
   login.event.unshift({listen:'prerequest',script:{type:'text/javascript',exec:[...collection.variable.filter(v=>v.key!=='baseUrl').map(v=>`pm.collectionVariables.set('${v.key}','');`),"pm.collectionVariables.set('runId',String(Date.now()));"]}});
   add(auth,'Read current user','GET','/auth/me');
   const crud=folder('02 - Complete supplier and product CRUD');
