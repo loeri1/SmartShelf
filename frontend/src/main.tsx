@@ -692,6 +692,7 @@ function App() {
                           key: "password",
                           label: "Initial password (12+ characters)",
                           type: "password",
+                          help: "Use at least 12 characters. Share the initial password privately with this staff member.",
                           required: true,
                         },
                         {
@@ -1637,6 +1638,7 @@ function App() {
                                 label:
                                   "New password (optional; 12+ characters)",
                                 type: "password",
+                                help: "Leave blank to keep the current password.",
                               },
                             ],
                             initial: r,
@@ -2106,7 +2108,9 @@ function Login({
             </button>
           </form>
           <p className="login-help">
-            Need access? Ask your store manager to create an account.
+            <strong>Need an account?</strong> Ask your store manager to create
+            your staff account, then sign in with the email and password they
+            provide. If you cannot sign in, ask your manager to reset your password.
           </p>
           <div className="login-security">
             <span className="connection">
@@ -2337,6 +2341,16 @@ function FormModal({
                     ) : f.type === "textarea" ? (
                       <textarea
                         value={values[f.key] || ""}
+                        onChange={(e) => change(f.key, e.target.value)}
+                      />
+                    ) : f.type === "password" ? (
+                      <PasswordInput
+                        name={f.key}
+                        required={f.required}
+                        minLength={12}
+                        maxLength={72}
+                        autoComplete="new-password"
+                        value={values[f.key] ?? ""}
                         onChange={(e) => change(f.key, e.target.value)}
                       />
                     ) : (
