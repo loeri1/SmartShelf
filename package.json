@@ -1,0 +1,25 @@
+{
+  "name": "smartshelf",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start:dev": "npm run start:dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "test": "npm run test -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:export": "npm run db:export -w backend"
+  },
+  "overrides": {
+    "multer": "^2.5.0",
+    "glob": "^14.0.2",
+    "minimatch": "^11.0.1"
+  },
+  "devDependencies": {
+    "prettier": "3.8.3"
+  }
+}

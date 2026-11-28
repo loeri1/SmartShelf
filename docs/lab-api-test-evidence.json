@@ -1,0 +1,281 @@
+{
+  "recordedAt": "2026-11-27T01:42:12.119Z",
+  "requests": 55,
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/users",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/users",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/users/18",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/suppliers",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "v1/suppliers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/suppliers/18",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/suppliers/18",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/products",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "v1/products",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "products/32",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/products?search=1795743727901lab",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/products/32",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "v1/products/32",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/products/32",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/products",
+      "status": 409
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/products/32",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "locations",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/stock-movements",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "v1/stock-movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "v1/stock-movements",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "v1/stock-movements?productId=32",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/inventory?productId=32",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/inventory/32",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/sales",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "v1/sales",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "v1/sales",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "v1/sales",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "v1/sales?productId=32",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/inventory/32",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/purchase-orders",
+      "status": 201
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/purchase-orders/37",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "v1/purchase-order-items",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "v1/purchase-order-items?purchaseOrderId=37",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/purchase-orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/purchase-orders/37",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/purchase-orders/37",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "v1/purchase-order-items",
+      "status": 409
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/purchase-orders/37",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/purchase-orders/37",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "v1/inventory/32",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "v1/sales?productId=32",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "v1/products/32",
+      "status": 409
+    },
+    {
+      "method": "DELETE",
+      "path": "v1/suppliers/18",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "v1/products",
+      "status": 201
+    },
+    {
+      "method": "DELETE",
+      "path": "v1/products/36",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/products/36",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "v1/suppliers",
+      "status": 201
+    },
+    {
+      "method": "DELETE",
+      "path": "v1/suppliers/20",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "v1/users/18",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "v1/products",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "v1/products",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "v1/products/999999",
+      "status": 404
+    }
+  ]
+}

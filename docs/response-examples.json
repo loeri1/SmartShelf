@@ -1,0 +1,781 @@
+{
+  "auth/me": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "name": "Store Manager",
+      "email": "manager@example.test",
+      "role": "manager",
+      "active": true
+    }
+  },
+  "products?limit=2": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 6,
+          "createdAt": "2026-11-07T14:30:24.305Z",
+          "updatedAt": "2026-11-07T14:30:24.305Z",
+          "name": "Demo: Green Tea 20 bags",
+          "description": "Sample data for local demonstration",
+          "sku": "DEMO-1006",
+          "barcode": "4800000001006",
+          "unit": "piece",
+          "cost": "215.00",
+          "price": "299.00",
+          "reorderThreshold": 8,
+          "targetStock": 40,
+          "active": true,
+          "category": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.232Z",
+            "updatedAt": "2026-11-07T14:30:24.232Z",
+            "name": "Demo pantry"
+          },
+          "suppliers": [
+            {
+              "id": 1,
+              "createdAt": "2026-11-07T14:30:24.236Z",
+              "updatedAt": "2026-11-07T14:30:24.236Z",
+              "name": "Demo: Northstar Distribution",
+              "contactPerson": "Sample contact",
+              "email": "supplier@example.test",
+              "phone": "",
+              "address": "Sample address",
+              "active": true
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "createdAt": "2026-11-07T14:30:24.297Z",
+          "updatedAt": "2026-11-07T14:30:24.297Z",
+          "name": "Demo: Jasmine Rice 1kg",
+          "description": "Sample data for local demonstration",
+          "sku": "DEMO-1005",
+          "barcode": "4800000001005",
+          "unit": "piece",
+          "cost": "185.00",
+          "price": "259.00",
+          "reorderThreshold": 8,
+          "targetStock": 40,
+          "active": true,
+          "category": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.232Z",
+            "updatedAt": "2026-11-07T14:30:24.232Z",
+            "name": "Demo pantry"
+          },
+          "suppliers": [
+            {
+              "id": 1,
+              "createdAt": "2026-11-07T14:30:24.236Z",
+              "updatedAt": "2026-11-07T14:30:24.236Z",
+              "name": "Demo: Northstar Distribution",
+              "contactPerson": "Sample contact",
+              "email": "supplier@example.test",
+              "phone": "",
+              "address": "Sample address",
+              "active": true
+            }
+          ]
+        }
+      ],
+      "total": 6,
+      "page": 1,
+      "limit": 2
+    }
+  },
+  "suppliers?limit=2": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 1,
+          "createdAt": "2026-11-07T14:30:24.236Z",
+          "updatedAt": "2026-11-07T14:30:24.236Z",
+          "name": "Demo: Northstar Distribution",
+          "contactPerson": "Sample contact",
+          "email": "supplier@example.test",
+          "phone": "",
+          "address": "Sample address",
+          "active": true
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "limit": 2
+    }
+  },
+  "inventory/balances?limit=2": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 1,
+          "createdAt": "2026-11-07T14:30:24.255Z",
+          "updatedAt": "2026-11-07T14:30:24.255Z",
+          "product": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.250Z",
+            "updatedAt": "2026-11-07T14:30:24.250Z",
+            "name": "Demo: Arabica Coffee 250g",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1001",
+            "barcode": "4800000001001",
+            "unit": "piece",
+            "cost": "65.00",
+            "price": "99.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true
+          },
+          "location": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.241Z",
+            "updatedAt": "2026-11-07T14:30:24.241Z",
+            "name": "Demo: Main warehouse",
+            "kind": "warehouse",
+            "active": true
+          },
+          "quantity": 20
+        },
+        {
+          "id": 2,
+          "createdAt": "2026-11-07T14:30:24.263Z",
+          "updatedAt": "2026-11-07T14:30:24.263Z",
+          "product": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.250Z",
+            "updatedAt": "2026-11-07T14:30:24.250Z",
+            "name": "Demo: Arabica Coffee 250g",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1001",
+            "barcode": "4800000001001",
+            "unit": "piece",
+            "cost": "65.00",
+            "price": "99.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true
+          },
+          "location": {
+            "id": 2,
+            "createdAt": "2026-11-07T14:30:24.245Z",
+            "updatedAt": "2026-11-07T14:30:24.245Z",
+            "name": "Demo: Store floor",
+            "kind": "store",
+            "active": true
+          },
+          "quantity": 10
+        }
+      ],
+      "total": 12,
+      "page": 1,
+      "limit": 2
+    }
+  },
+  "inventory/movements?limit=2": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 12,
+          "createdAt": "2026-11-07T14:30:24.312Z",
+          "updatedAt": "2026-11-07T14:30:24.312Z",
+          "product": {
+            "id": 6,
+            "createdAt": "2026-11-07T14:30:24.305Z",
+            "updatedAt": "2026-11-07T14:30:24.305Z",
+            "name": "Demo: Green Tea 20 bags",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1006",
+            "barcode": "4800000001006",
+            "unit": "piece",
+            "cost": "215.00",
+            "price": "299.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true
+          },
+          "location": {
+            "id": 2,
+            "createdAt": "2026-11-07T14:30:24.245Z",
+            "updatedAt": "2026-11-07T14:30:24.245Z",
+            "name": "Demo: Store floor",
+            "kind": "store",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 15,
+          "balanceAfter": 15,
+          "unitCost": "215.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:6:2"
+        },
+        {
+          "id": 11,
+          "createdAt": "2026-11-07T14:30:24.309Z",
+          "updatedAt": "2026-11-07T14:30:24.309Z",
+          "product": {
+            "id": 6,
+            "createdAt": "2026-11-07T14:30:24.305Z",
+            "updatedAt": "2026-11-07T14:30:24.305Z",
+            "name": "Demo: Green Tea 20 bags",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1006",
+            "barcode": "4800000001006",
+            "unit": "piece",
+            "cost": "215.00",
+            "price": "299.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true
+          },
+          "location": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.241Z",
+            "updatedAt": "2026-11-07T14:30:24.241Z",
+            "name": "Demo: Main warehouse",
+            "kind": "warehouse",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 35,
+          "balanceAfter": 35,
+          "unitCost": "215.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:6:1"
+        }
+      ],
+      "total": 12,
+      "page": 1,
+      "limit": 2
+    }
+  },
+  "dashboard": {
+    "status": 200,
+    "body": {
+      "activeProducts": 6,
+      "activeSuppliers": 1,
+      "totalUnits": 231,
+      "inventoryValue": 34845,
+      "lowStock": [],
+      "outOfStock": 0,
+      "pendingOrders": 0,
+      "recentMovements": [
+        {
+          "id": 12,
+          "createdAt": "2026-11-07T14:30:24.312Z",
+          "updatedAt": "2026-11-07T14:30:24.312Z",
+          "product": {
+            "id": 6,
+            "createdAt": "2026-11-07T14:30:24.305Z",
+            "updatedAt": "2026-11-07T14:30:24.305Z",
+            "name": "Demo: Green Tea 20 bags",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1006",
+            "barcode": "4800000001006",
+            "unit": "piece",
+            "cost": "215.00",
+            "price": "299.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 2,
+            "createdAt": "2026-11-07T14:30:24.245Z",
+            "updatedAt": "2026-11-07T14:30:24.245Z",
+            "name": "Demo: Store floor",
+            "kind": "store",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 15,
+          "balanceAfter": 15,
+          "unitCost": "215.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:6:2"
+        },
+        {
+          "id": 11,
+          "createdAt": "2026-11-07T14:30:24.309Z",
+          "updatedAt": "2026-11-07T14:30:24.309Z",
+          "product": {
+            "id": 6,
+            "createdAt": "2026-11-07T14:30:24.305Z",
+            "updatedAt": "2026-11-07T14:30:24.305Z",
+            "name": "Demo: Green Tea 20 bags",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1006",
+            "barcode": "4800000001006",
+            "unit": "piece",
+            "cost": "215.00",
+            "price": "299.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.241Z",
+            "updatedAt": "2026-11-07T14:30:24.241Z",
+            "name": "Demo: Main warehouse",
+            "kind": "warehouse",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 35,
+          "balanceAfter": 35,
+          "unitCost": "215.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:6:1"
+        },
+        {
+          "id": 10,
+          "createdAt": "2026-11-07T14:30:24.303Z",
+          "updatedAt": "2026-11-07T14:30:24.303Z",
+          "product": {
+            "id": 5,
+            "createdAt": "2026-11-07T14:30:24.297Z",
+            "updatedAt": "2026-11-07T14:30:24.297Z",
+            "name": "Demo: Jasmine Rice 1kg",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1005",
+            "barcode": "4800000001005",
+            "unit": "piece",
+            "cost": "185.00",
+            "price": "259.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 2,
+            "createdAt": "2026-11-07T14:30:24.245Z",
+            "updatedAt": "2026-11-07T14:30:24.245Z",
+            "name": "Demo: Store floor",
+            "kind": "store",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 14,
+          "balanceAfter": 14,
+          "unitCost": "185.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:5:2"
+        },
+        {
+          "id": 9,
+          "createdAt": "2026-11-07T14:30:24.300Z",
+          "updatedAt": "2026-11-07T14:30:24.300Z",
+          "product": {
+            "id": 5,
+            "createdAt": "2026-11-07T14:30:24.297Z",
+            "updatedAt": "2026-11-07T14:30:24.297Z",
+            "name": "Demo: Jasmine Rice 1kg",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1005",
+            "barcode": "4800000001005",
+            "unit": "piece",
+            "cost": "185.00",
+            "price": "259.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.241Z",
+            "updatedAt": "2026-11-07T14:30:24.241Z",
+            "name": "Demo: Main warehouse",
+            "kind": "warehouse",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 32,
+          "balanceAfter": 32,
+          "unitCost": "185.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:5:1"
+        },
+        {
+          "id": 8,
+          "createdAt": "2026-11-07T14:30:24.296Z",
+          "updatedAt": "2026-11-07T14:30:24.296Z",
+          "product": {
+            "id": 4,
+            "createdAt": "2026-11-07T14:30:24.289Z",
+            "updatedAt": "2026-11-07T14:30:24.289Z",
+            "name": "Demo: Wildflower Honey",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1004",
+            "barcode": "4800000001004",
+            "unit": "piece",
+            "cost": "155.00",
+            "price": "219.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 2,
+            "createdAt": "2026-11-07T14:30:24.245Z",
+            "updatedAt": "2026-11-07T14:30:24.245Z",
+            "name": "Demo: Store floor",
+            "kind": "store",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 13,
+          "balanceAfter": 13,
+          "unitCost": "155.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:4:2"
+        },
+        {
+          "id": 7,
+          "createdAt": "2026-11-07T14:30:24.293Z",
+          "updatedAt": "2026-11-07T14:30:24.293Z",
+          "product": {
+            "id": 4,
+            "createdAt": "2026-11-07T14:30:24.289Z",
+            "updatedAt": "2026-11-07T14:30:24.289Z",
+            "name": "Demo: Wildflower Honey",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1004",
+            "barcode": "4800000001004",
+            "unit": "piece",
+            "cost": "155.00",
+            "price": "219.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.241Z",
+            "updatedAt": "2026-11-07T14:30:24.241Z",
+            "name": "Demo: Main warehouse",
+            "kind": "warehouse",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 29,
+          "balanceAfter": 29,
+          "unitCost": "155.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:4:1"
+        },
+        {
+          "id": 6,
+          "createdAt": "2026-11-07T14:30:24.287Z",
+          "updatedAt": "2026-11-07T14:30:24.287Z",
+          "product": {
+            "id": 3,
+            "createdAt": "2026-11-07T14:30:24.280Z",
+            "updatedAt": "2026-11-07T14:30:24.280Z",
+            "name": "Demo: Sea Salt Crackers",
+            "description": "Sample data for local demonstration",
+            "sku": "DEMO-1003",
+            "barcode": "4800000001003",
+            "unit": "piece",
+            "cost": "125.00",
+            "price": "179.00",
+            "reorderThreshold": 8,
+            "targetStock": 40,
+            "active": true,
+            "suppliers": [
+              {
+                "id": 1,
+                "createdAt": "2026-11-07T14:30:24.236Z",
+                "updatedAt": "2026-11-07T14:30:24.236Z",
+                "name": "Demo: Northstar Distribution",
+                "contactPerson": "Sample contact",
+                "email": "supplier@example.test",
+                "phone": "",
+                "address": "Sample address",
+                "active": true
+              }
+            ]
+          },
+          "location": {
+            "id": 2,
+            "createdAt": "2026-11-07T14:30:24.245Z",
+            "updatedAt": "2026-11-07T14:30:24.245Z",
+            "name": "Demo: Store floor",
+            "kind": "store",
+            "active": true
+          },
+          "actor": {
+            "id": 1,
+            "createdAt": "2026-11-07T14:30:24.194Z",
+            "updatedAt": "2026-11-07T14:30:24.194Z",
+            "name": "Store Manager",
+            "email": "manager@example.test",
+            "role": "manager",
+            "active": true
+          },
+          "kind": "intake",
+          "delta": 12,
+          "balanceAfter": 12,
+          "unitCost": "125.00",
+          "unitPrice": "0.00",
+          "reason": "Clearly labeled sample opening inventory",
+          "reference": "seed:3:2"
+        }
+      ],
+      "salesTrend": [],
+      "openAlerts": 0,
+      "integration": {
+        "sms": "mock",
+        "storage": "local"
+      }
+    }
+  },
+  "settings": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "createdAt": "2026-11-07T14:30:24.217Z",
+      "updatedAt": "2026-11-07T14:30:24.217Z",
+      "autoPurchaseOrders": false,
+      "smsEnabled": false,
+      "urgentAt": 0,
+      "recipients": [],
+      "smsMode": "mock",
+      "storageMode": "local",
+      "timezone": "Asia/Manila"
+    }
+  },
+  "purchase-orders": {
+    "status": 200,
+    "body": []
+  },
+  "audits": {
+    "status": 200,
+    "body": []
+  },
+  "alerts": {
+    "status": 200,
+    "body": []
+  },
+  "reports": {
+    "status": 200,
+    "body": []
+  },
+  "v1/products?limit=2": {
+    "status": 200,
+    "body": [
+      {
+        "productId": 6,
+        "sku": "DEMO-1006",
+        "barcode": "4800000001006",
+        "productName": "Demo: Green Tea 20 bags",
+        "unitPrice": 299,
+        "reorderLevel": 8,
+        "unitCost": 215,
+        "targetStock": 40,
+        "isActive": true,
+        "supplierIds": [
+          1
+        ]
+      },
+      {
+        "productId": 5,
+        "sku": "DEMO-1005",
+        "barcode": "4800000001005",
+        "productName": "Demo: Jasmine Rice 1kg",
+        "unitPrice": 259,
+        "reorderLevel": 8,
+        "unitCost": 185,
+        "targetStock": 40,
+        "isActive": true,
+        "supplierIds": [
+          1
+        ]
+      }
+    ]
+  },
+  "v1/inventory?limit=2": {
+    "status": 200,
+    "body": [
+      {
+        "inventoryId": 1,
+        "productId": 1,
+        "quantityOnHand": 30,
+        "lastUpdated": "2026-11-07T14:30:24.263Z"
+      },
+      {
+        "inventoryId": 2,
+        "productId": 2,
+        "quantityOnHand": 25,
+        "lastUpdated": "2026-11-07T14:30:24.277Z"
+      }
+    ]
+  },
+  "v1/sales?limit=2": {
+    "status": 200,
+    "body": []
+  }
+}

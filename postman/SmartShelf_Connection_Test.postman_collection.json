@@ -1,0 +1,111 @@
+{
+  "info": {
+    "_postman_id": "a842ede5-7f04-4afc-8080-dd54de7d3b9c",
+    "name": "SmartShelf - Connection Test",
+    "description": "Minimal import: select the configured SmartShelf environment, start SmartShelf, send Login, then Current user.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3001/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "id": "68fe9b89-1ef3-4e05-91ca-67f78adb7acf",
+      "name": "01 Login",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login succeeds',function(){pm.response.to.have.status(200);});",
+              "if(pm.response.code===200){pm.collectionVariables.set('token',pm.response.json().accessToken);}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "16d85d22-1f23-431c-a644-a612249bdb1a",
+      "name": "02 Current user",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/auth/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Protected request succeeds',function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

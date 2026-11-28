@@ -1,0 +1,556 @@
+{
+  "recordedAt": "2026-11-27T01:42:13.389Z",
+  "requests": 110,
+  "evidence": [
+    {
+      "method": "GET",
+      "path": "products",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "products",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "users",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "users",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "users",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "users/19",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "users",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "suppliers",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "suppliers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "suppliers/19",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "suppliers/19",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "categories",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "locations",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "locations",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "locations",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "products",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "products",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "products",
+      "status": 201
+    },
+    {
+      "method": "DELETE",
+      "path": "suppliers/19",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products/34",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products/barcode/TESTBC-1795743727884",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products/barcode/unknown-test",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "products",
+      "status": 409
+    },
+    {
+      "method": "PUT",
+      "path": "products/34",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products?sort=passwordHash",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/transfers",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/transfers",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "inventory/transfers",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "inventory/balances?limit=100",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "inventory/movements",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "audits",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "audits",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "audits/15",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "audits/15/post",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "audits/15/post",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "audits/15/post",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "audits",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "audits/16/post",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "purchase-orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "purchase-orders/38",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "purchase-orders/38",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "purchase-orders/38/status",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "purchase-orders/38/status",
+      "status": 409
+    },
+    {
+      "method": "PATCH",
+      "path": "purchase-orders/38/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "purchase-orders/38",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders/38/receipts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders/38/receipts",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders/38/receipts",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders/38/receipts",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "purchase-orders/38",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "purchase-orders/38/receipts",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "purchase-orders/38",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders",
+      "status": 201
+    },
+    {
+      "method": "DELETE",
+      "path": "purchase-orders/40",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders",
+      "status": 201
+    },
+    {
+      "method": "PATCH",
+      "path": "purchase-orders/41/status",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "purchase-orders/41/receipts",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "settings",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "settings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "inventory/balances?limit=100",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "alerts/scan",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "alerts",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "alerts/13/acknowledge",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "notifications",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "alerts/scan",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "alerts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "purchase-orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "inventory/movements",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "alerts",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "settings",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "notifications/7/retry",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "alerts/scan",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "alerts",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "alerts/14/acknowledge",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "notifications",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "notifications/999999/retry",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "reports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "reports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "reports",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "reports",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "dashboard",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "products/34",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "products",
+      "status": 201
+    },
+    {
+      "method": "DELETE",
+      "path": "products/37",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products/37",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "suppliers",
+      "status": 201
+    },
+    {
+      "method": "DELETE",
+      "path": "suppliers/21",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "suppliers/21",
+      "status": 404
+    },
+    {
+      "method": "PATCH",
+      "path": "users/19",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "products",
+      "status": 401
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+tmp/
+storage/
+coverage/
+*.log
+*.tsbuildinfo
+*.private.postman_environment.json
+output/SmartShelf_Source.zip

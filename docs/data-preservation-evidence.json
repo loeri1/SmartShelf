@@ -1,0 +1,87 @@
+{
+  "verifiedAt": "2026-11-27T01:43:13.091Z",
+  "originalRecordsUnchanged": true,
+  "counts": {
+    "alerts": {
+      "before": 0,
+      "after": 0
+    },
+    "audit_items": {
+      "before": 0,
+      "after": 0
+    },
+    "audit_sessions": {
+      "before": 0,
+      "after": 0
+    },
+    "categories": {
+      "before": 1,
+      "after": 1
+    },
+    "locations": {
+      "before": 2,
+      "after": 2
+    },
+    "migrations": {
+      "before": 2,
+      "after": 3
+    },
+    "notification_attempts": {
+      "before": 0,
+      "after": 0
+    },
+    "operation_keys": {
+      "before": 0,
+      "after": 0
+    },
+    "product_suppliers": {
+      "before": 6,
+      "after": 6
+    },
+    "products": {
+      "before": 6,
+      "after": 6
+    },
+    "purchase_order_items": {
+      "before": 0,
+      "after": 0
+    },
+    "purchase_orders": {
+      "before": 0,
+      "after": 0
+    },
+    "receipt_items": {
+      "before": 0,
+      "after": 0
+    },
+    "receipts": {
+      "before": 0,
+      "after": 0
+    },
+    "reports": {
+      "before": 0,
+      "after": 0
+    },
+    "settings": {
+      "before": 1,
+      "after": 1
+    },
+    "stock_balances": {
+      "before": 12,
+      "after": 12
+    },
+    "stock_movements": {
+      "before": 12,
+      "after": 12
+    },
+    "suppliers": {
+      "before": 1,
+      "after": 1
+    },
+    "users": {
+      "before": 1,
+      "after": 1
+    }
+  },
+  "newSalesRows": 0
+}

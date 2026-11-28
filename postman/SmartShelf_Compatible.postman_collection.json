@@ -1,0 +1,3381 @@
+{
+  "item": [
+    {
+      "id": "1ec8300e-79cf-4435-83c9-57671c25be4a",
+      "name": "START HERE - login and complete CRUD demonstration",
+      "item": [
+        {
+          "id": "a1bb3ad9-7db1-4c99-a8d1-cd90502cbf69",
+          "name": "01 Login",
+          "request": {
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/login"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "26f7d0c1-fd67-4c32-bbbe-53e43df3546f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5b1f40fc-73ff-45bc-8272-be7e49f0138a",
+          "name": "02 Current user",
+          "request": {
+            "url": {
+              "path": [
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/me"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c08cf26a-2e2f-4a82-a9c4-db89d605245c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b6d6e7cc-907b-4d3c-b1c5-bd041ae52263",
+          "name": "03 Create supplier",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Supplier {{runId}}\",\n  \"contactPerson\": \"Sample contact\",\n  \"email\": \"supplier@example.test\",\n  \"phone\": \"\",\n  \"address\": \"Sample address\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "df36db65-5167-427d-9476-981d440791cd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('supplierId',pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "530003b0-b16f-433d-9862-2340bc31acd9",
+          "name": "04 Create product",
+          "request": {
+            "url": {
+              "path": [
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": 100,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9bd67af5-0487-46f9-9217-934500e142f9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));",
+                  "const p=pm.response.json();pm.collectionVariables.set('productId',p.id);pm.collectionVariables.set('barcode',p.barcode);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "3372571c-e0c8-4dab-a21e-5292bcfdabf1",
+          "name": "05 Read product",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "866c2ebf-95e0-4056-a892-0637209a59c1",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));",
+                  "pm.test('Product persisted',()=>pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('productId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b7eb8af4-1555-420d-94f4-af9162ffad15",
+          "name": "06 Update product",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": 100,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cea948fa-937a-4fc3-8cc5-4fc0d54fbfbe",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "487ada85-ba68-4072-9873-5a1dd72e0879",
+          "name": "07 Delete unused product",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e14736fd-0b5a-4646-b4f1-8def47a90633",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "60aa38e7-2ba4-4bf6-93dc-ee02e986e4f5",
+          "name": "08 Confirm deleted",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8fc0e1f9-c4b0-4251-be4f-f389fd98e87f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "171aadc8-017a-41c5-abfa-e655f01491d3",
+          "name": "09 Delete unused supplier",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bfbaa66a-0c32-4934-965f-bce8a908a29d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "484e571d-1871-419e-b4e1-28bc45028eef",
+          "name": "10 Protected route without JWT",
+          "request": {
+            "url": {
+              "path": [
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products"
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ef74c60e-1851-4486-9892-8e567e7521f7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "790655df-c39c-4c7d-8c65-bc23fd26f4de",
+          "name": "11 Invalid product input",
+          "request": {
+            "url": {
+              "path": [
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": -1,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "441d392a-75e6-46d1-8350-10be50e3d4b5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "caa95756-47cc-4890-8033-620b0e126393",
+      "name": "Reference - Authentication",
+      "item": [
+        {
+          "id": "e09b7fdc-fabb-4ead-bda1-3284b1673e27",
+          "name": "POST /auth/login",
+          "request": {
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/login"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1ff245d8-91e7-49e8-b76d-36b2ccb9e130",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token',pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f81bba60-2a47-47f0-a9ea-7edf66e41c88",
+          "name": "GET /auth/me",
+          "request": {
+            "url": {
+              "path": [
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/me"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "712cae2f-b5be-4809-86f8-436c14b3363e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "b7b9fe74-05d1-413e-bc99-5cd702d9aadf",
+      "name": "Reference - Catalog",
+      "item": [
+        {
+          "id": "b358135f-ede6-47ae-8bfb-6c644336b80d",
+          "name": "GET /products",
+          "request": {
+            "url": {
+              "path": [
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "738da586-dfec-4000-8599-f0b0f11fb4b5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7cea2c6d-393f-45cd-b888-57d1e201275b",
+          "name": "GET /products/barcode/:barcode",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "barcode",
+                "{{barcode}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/barcode/{{barcode}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "298605af-f44f-41ca-bff2-39f039a26f5e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6538e97e-4393-4c3a-bb63-902d20ab53e7",
+          "name": "GET /products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f2e14ddf-aff7-483c-bb98-2dcdb96164c7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d9421d19-87ec-448a-b6da-bda32f4fc568",
+          "name": "POST /products",
+          "request": {
+            "url": {
+              "path": [
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": 100,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b0def626-017d-4b8d-b723-622655f44015",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "92ee5eab-9c98-4383-aaa2-29a0c643db46",
+          "name": "PUT /products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Product {{runId}}\",\n  \"sku\": \"PM-{{runId}}\",\n  \"barcode\": \"PMBC-{{runId}}\",\n  \"description\": \"Postman sample record\",\n  \"unit\": \"piece\",\n  \"cost\": 100,\n  \"price\": 150,\n  \"reorderThreshold\": 5,\n  \"targetStock\": 30,\n  \"supplierIds\": [\n    {{supplierId}}\n  ],\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ff815593-466b-47be-84e0-6603adb75871",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "eb129584-a4e5-4a1a-84ea-cc05761384f9",
+          "name": "DELETE /products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/products/{{productId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b7dbaa70-1823-4d2d-89f7-c0c07776abfc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0b6b0b7b-ba4f-4497-a0a8-7a5feb622447",
+          "name": "GET /suppliers",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ddf25e3d-dde6-47ea-9eb9-245f1071094c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "94db1f7a-c314-4cf7-89b5-6a7a355c7120",
+          "name": "GET /suppliers/:id",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "54233fb4-08f3-4b65-b30c-8f4502fbbffe",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "481a2921-a2d1-4152-8514-8519e7cb4b02",
+          "name": "POST /suppliers",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Supplier {{runId}}\",\n  \"contactPerson\": \"Sample contact\",\n  \"email\": \"supplier@example.test\",\n  \"phone\": \"\",\n  \"address\": \"Sample address\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4e5871ea-d68a-47fe-8a8d-70d50a50dc5a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "52dccf2a-268a-4524-98c4-0f4a6aa1ba71",
+          "name": "PUT /suppliers/:id",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Supplier {{runId}}\",\n  \"contactPerson\": \"Sample contact\",\n  \"email\": \"supplier@example.test\",\n  \"phone\": \"\",\n  \"address\": \"Sample address\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "15f67822-e6c4-41a6-971d-f9e137b252ea",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "92579d14-7c21-45f5-a85f-91c0c9d79e9d",
+          "name": "DELETE /suppliers/:id",
+          "request": {
+            "url": {
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0c305313-559e-4e94-8d07-7c881406f175",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "dd82c8ed-abbf-4673-9add-ada8d4c18da9",
+          "name": "GET /categories",
+          "request": {
+            "url": {
+              "path": [
+                "categories"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/categories"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "87726e06-fdbe-47fc-9fc6-7672eb0574da",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e18862b9-3edb-4990-abf0-f2160eaf3538",
+          "name": "POST /categories",
+          "request": {
+            "url": {
+              "path": [
+                "categories"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/categories"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Location {{runId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2178befd-9c81-41f6-bb05-7b8afed609ce",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "32ba58a8-b9e6-477a-83f2-e19351487b87",
+          "name": "GET /locations",
+          "request": {
+            "url": {
+              "path": [
+                "locations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/locations"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "964db374-b2aa-46af-9d41-8fd3ffcd7bc2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a7a64fe0-abd6-45b0-822e-80e15a3f33fa",
+          "name": "POST /locations",
+          "request": {
+            "url": {
+              "path": [
+                "locations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/locations"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Location {{runId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8865f36e-8076-4b8b-9eae-52112c921396",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "b9384c7f-b2c4-4c9e-94b9-05d76a7bcf22",
+      "name": "Reference - Operations",
+      "item": [
+        {
+          "id": "75ce94a1-af3c-4ffa-a9a2-60c9e89cfabe",
+          "name": "GET /users",
+          "request": {
+            "url": {
+              "path": [
+                "users"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/users"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "939fe0d3-463a-47af-9348-0b30e809b1aa",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "35d2c6da-55d1-46c7-a65e-c8fd3dee81e8",
+          "name": "POST /users",
+          "request": {
+            "url": {
+              "path": [
+                "users"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/users"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Clerk\",\n  \"email\": \"clerk-{{runId}}@example.test\",\n  \"password\": \"{{newUserPassword}}\",\n  \"role\": \"clerk\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0491b162-6a8f-47a6-86ec-e5e88a736334",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ad5d080c-0f00-4c2e-9ec0-b51d08c99465",
+          "name": "PATCH /users/:id",
+          "request": {
+            "url": {
+              "path": [
+                "users",
+                "{{userId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/users/{{userId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Clerk\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e00c1bc1-1e64-4642-bf00-086a82808826",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "608fe502-4b5f-47d2-b16c-92335e1084c9",
+          "name": "GET /settings",
+          "request": {
+            "url": {
+              "path": [
+                "settings"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/settings"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cfd75ee6-2823-426c-a213-5286b7cad5f6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "67898a55-6c83-4997-bcb6-cbb51fbe22e4",
+          "name": "PUT /settings",
+          "request": {
+            "url": {
+              "path": [
+                "settings"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/settings"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"autoPurchaseOrders\": false,\n  \"smsEnabled\": false,\n  \"urgentAt\": 0,\n  \"recipients\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "40fda918-89b8-4c48-a0bc-ed9b4aaa8341",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d3423c51-695e-40cb-94f8-ca4d32511b45",
+          "name": "GET /dashboard",
+          "request": {
+            "url": {
+              "path": [
+                "dashboard"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/dashboard"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "67d49519-9025-4d2c-abd4-a1ae21ae4080",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5f8820a2-ba23-4556-9637-ce6d10755233",
+          "name": "GET /alerts",
+          "request": {
+            "url": {
+              "path": [
+                "alerts"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/alerts"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8a8d3f6d-7c6a-4fc9-a39d-45830d9942ec",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2f75ee0-55a3-4715-af52-ce045e720a61",
+          "name": "POST /alerts/scan",
+          "request": {
+            "url": {
+              "path": [
+                "alerts",
+                "scan"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/alerts/scan"
+            },
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7501fd51-ceb5-4c38-9872-be5143fd9f5c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d6946eb5-392b-40b2-b938-20b43687828b",
+          "name": "PATCH /alerts/:id/acknowledge",
+          "request": {
+            "url": {
+              "path": [
+                "alerts",
+                "{{alertId}}",
+                "acknowledge"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/alerts/{{alertId}}/acknowledge"
+            },
+            "method": "PATCH"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3b5eca92-56f6-47c9-86c2-d276d230c3b3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "261ff9fa-1ead-4e78-b3f6-db217d111cd9",
+          "name": "GET /notifications",
+          "request": {
+            "url": {
+              "path": [
+                "notifications"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/notifications"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "539ffbf2-20b7-40e8-812b-f48a028a1781",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aba85ca9-0267-4f0a-8d40-464943ee9457",
+          "name": "POST /notifications/:id/retry",
+          "request": {
+            "url": {
+              "path": [
+                "notifications",
+                "{{notificationId}}",
+                "retry"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/notifications/{{notificationId}}/retry"
+            },
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cfb8d7d6-5fa0-49b6-b94c-8dbbe573b8ad",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "704f0408-c485-4b00-98bd-fd1379b9a5db",
+          "name": "GET /reports",
+          "request": {
+            "url": {
+              "path": [
+                "reports"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c4aab43a-75d8-4c5e-ace5-972548d67465",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d76123d9-6897-42c7-b95b-f641b6f2bff8",
+          "name": "POST /reports",
+          "request": {
+            "url": {
+              "path": [
+                "reports"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"valuation\",\n  \"from\": \"{{today}}\",\n  \"to\": \"{{today}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cb57171d-2c0f-40ca-ae85-6abe625f01f2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "df08c03d-804b-40ca-aa73-f788acd0cbef",
+          "name": "GET /reports/:id/download",
+          "request": {
+            "url": {
+              "path": [
+                "reports",
+                "{{reportId}}",
+                "download"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports/{{reportId}}/download"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6450f499-736f-4009-a50c-d51ecee3ffb2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "a2b8acd7-c1cf-4573-a84f-383de6ce068b",
+      "name": "Reference - Inventory",
+      "item": [
+        {
+          "id": "d5099b5a-7f39-427b-bfd8-1bda1b9bf7de",
+          "name": "GET /inventory/balances",
+          "request": {
+            "url": {
+              "path": [
+                "inventory",
+                "balances"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/inventory/balances"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9be28fa1-bd3e-48da-8f19-20b75a7ec172",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a9eca6de-cf69-4faf-ae08-f46886855737",
+          "name": "GET /inventory/movements",
+          "request": {
+            "url": {
+              "path": [
+                "inventory",
+                "movements"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/inventory/movements"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "133c71a8-3081-4c37-8946-c9b01013d687",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d057450c-87cb-4deb-86f1-d8cfa7b8f40f",
+          "name": "POST /inventory/movements",
+          "request": {
+            "url": {
+              "path": [
+                "inventory",
+                "movements"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/inventory/movements"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{productId}},\n  \"locationId\": {{locationId}},\n  \"kind\": \"intake\",\n  \"quantity\": 20,\n  \"reason\": \"Postman intake\",\n  \"idempotencyKey\": \"stock-{{$guid}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6aa7f687-497e-4db9-8323-e4a0bdf90ca9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "38e17f1e-3829-4218-b678-349e5432452c",
+          "name": "POST /inventory/transfers",
+          "request": {
+            "url": {
+              "path": [
+                "inventory",
+                "transfers"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/inventory/transfers"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{productId}},\n  \"sourceId\": {{locationId}},\n  \"destinationId\": {{destinationId}},\n  \"quantity\": 2,\n  \"reason\": \"Postman transfer\",\n  \"idempotencyKey\": \"transfer-{{$guid}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2c60fb54-af3a-4e50-a218-fba3c14ba8f3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0183c855-2dbd-45d4-b1d7-50bcdb8e79ca",
+          "name": "GET /audits",
+          "request": {
+            "url": {
+              "path": [
+                "audits"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/audits"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "30069e07-38c4-408f-aa00-54c2f0ff0c11",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ea75da5a-e9e6-4c2f-b43a-8dd7f104be11",
+          "name": "GET /audits/:id",
+          "request": {
+            "url": {
+              "path": [
+                "audits",
+                "{{auditId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/audits/{{auditId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "96306b87-b338-490e-a7d4-468293511df1",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fb9adc99-f28a-4190-ab5e-cc09953eb414",
+          "name": "POST /audits",
+          "request": {
+            "url": {
+              "path": [
+                "audits"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/audits"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locationId\": {{locationId}},\n  \"reason\": \"Postman physical count\",\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"counted\": 18\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a1d21c18-ed5a-4704-b13d-bbcf8c98487a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "616c5196-fff5-4ac5-8013-017b4db780e4",
+          "name": "POST /audits/:id/post",
+          "request": {
+            "url": {
+              "path": [
+                "audits",
+                "{{auditId}}",
+                "post"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/audits/{{auditId}}/post"
+            },
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "99f3e42b-c9e6-4c9f-9821-bd2b292a522f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "aaa19440-d126-4fa5-b7fa-c7e84d07a761",
+      "name": "Reference - Purchasing",
+      "item": [
+        {
+          "id": "8cff837c-30d2-4b41-bfd4-3eb6c43d3229",
+          "name": "GET /purchase-orders",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cad04587-7053-44ef-89a0-434b7ecce430",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7beec03f-586c-4044-a78b-a20474be972b",
+          "name": "GET /purchase-orders/:id",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders",
+                "{{orderId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders/{{orderId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3c2f04e7-0643-4466-bac7-f6cc6cf105ee",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f20bbad8-e5f9-43d7-8110-d19a1f23ddc3",
+          "name": "POST /purchase-orders",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierId\": {{supplierId}},\n  \"locationId\": {{locationId}},\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"quantity\": 10,\n      \"unitCost\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9960330c-1d49-4f28-aee5-f0e5d6334caa",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "3bf4377c-4680-4c8c-8b5c-e155b0e28725",
+          "name": "PUT /purchase-orders/:id",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders",
+                "{{orderId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders/{{orderId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierId\": {{supplierId}},\n  \"locationId\": {{locationId}},\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"quantity\": 10,\n      \"unitCost\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "67d0be2c-9043-433b-b9c7-ba9abc2f4ed8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0d54c8be-c162-4156-9ec3-ba799e964fb8",
+          "name": "PATCH /purchase-orders/:id/status",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders",
+                "{{orderId}}",
+                "status"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders/{{orderId}}/status"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"submitted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "84db5fa1-b27f-45dd-9a28-b7569449fb0a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2b492bed-84b3-4c71-aeab-09ed59e26537",
+          "name": "DELETE /purchase-orders/:id",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders",
+                "{{orderId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders/{{orderId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8ccfa965-ed6d-487b-9e75-9391d74fc730",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6a971a53-eadd-48c3-9489-74f1c41397ff",
+          "name": "POST /purchase-orders/:id/receipts",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders",
+                "{{orderId}}",
+                "receipts"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders/{{orderId}}/receipts"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idempotencyKey\": \"receipt-{{$guid}}\",\n  \"items\": [\n    {\n      \"itemId\": {{orderItemId}},\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "33a8b65f-f038-404d-bb4f-ac4baff7df5a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a0e2828c-3d2f-4308-b415-48fb9ae3fc29",
+          "name": "GET /purchase-orders/:id/receipts",
+          "request": {
+            "url": {
+              "path": [
+                "purchase-orders",
+                "{{orderId}}",
+                "receipts"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/purchase-orders/{{orderId}}/receipts"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7a6ca829-29ee-4754-a19e-a4db18289a9a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "477cd028-0a8e-46f2-a279-88cb7b03fb71",
+      "name": "Reference - Lab 05 versioned contract",
+      "item": [
+        {
+          "id": "01691935-f1b5-40cd-8bc2-07a7bc2b3c8a",
+          "name": "GET /v1/products",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/products"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "55c62b15-6cf8-4457-938d-198865f08358",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "77a57b09-b1a6-47c3-9c1e-3d2f891afe51",
+          "name": "GET /v1/products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/products/{{productId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3ceaa495-9ff0-4e33-9552-acb284e3f992",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4076e497-170e-4771-83db-e5f93717acd2",
+          "name": "POST /v1/products",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/products"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"LAB-{{runId}}\",\n  \"barcode\": \"LABBC-{{runId}}\",\n  \"productName\": \"Lab Notebook {{runId}}\",\n  \"unitPrice\": 45,\n  \"reorderLevel\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2eff72c1-0a9c-48b9-84ee-716df4fe5fc4",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "098aedd1-0f86-4d0b-a7f3-7e9c2a51b9aa",
+          "name": "PUT /v1/products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/products/{{productId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"LAB-{{runId}}\",\n  \"barcode\": \"LABBC-{{runId}}\",\n  \"productName\": \"Lab Notebook {{runId}}\",\n  \"unitPrice\": 45,\n  \"reorderLevel\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "38e3cedc-40c4-4389-b3ff-4d840b69a6e1",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6515ae07-11c1-4bd7-b973-3192e4d8e14e",
+          "name": "PATCH /v1/products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/products/{{productId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitPrice\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2dbe0167-3986-4aff-b49d-07d3a33b3fe2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f0c5c773-03bd-4c48-b7ae-4d8368ccbd9e",
+          "name": "DELETE /v1/products/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/products/{{productId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cee0860e-e0ae-4417-a5ad-464eaa3651f4",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d19e1a4f-9fc3-454d-aad1-d6160eb128a7",
+          "name": "GET /v1/suppliers",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "suppliers"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/suppliers"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4c7e1b5a-a57a-4e2b-a3c9-dfe75be8728e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "089802b8-b25a-4ea0-beac-8bba35dab25d",
+          "name": "GET /v1/suppliers/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/suppliers/{{supplierId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c2980774-ae47-4db0-9b28-3bdb8c2f8673",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "806a9860-4086-44fa-aade-48117c5d66c7",
+          "name": "POST /v1/suppliers",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "suppliers"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/suppliers"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierName\": \"Lab Supplier {{runId}}\",\n  \"contactPerson\": \"Sample contact\",\n  \"phone\": \"09171234567\",\n  \"email\": \"supplier@example.test\",\n  \"address\": \"Sample Cavite address\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f2b9fca2-b9d2-4cb8-90d5-75d9c633c7d4",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "394f0990-e854-4449-ad0e-f35896d1b4e0",
+          "name": "PATCH /v1/suppliers/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/suppliers/{{supplierId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"09170000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d16f9ffb-846f-4a96-889a-73f4fd07755a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf34de42-d81c-4678-a33d-2f146f81b348",
+          "name": "DELETE /v1/suppliers/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "suppliers",
+                "{{supplierId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/suppliers/{{supplierId}}"
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "041d4ec7-6e03-4cda-9922-3e035bca976f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d2939cb4-3cc3-4e30-88aa-0cc8ec7ed805",
+          "name": "GET /v1/inventory",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "inventory"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/inventory"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b2f693e3-f179-481c-8094-7194c82e5415",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4a1725ed-21be-4096-88eb-90e7e531dc75",
+          "name": "GET /v1/inventory/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "inventory",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/inventory/{{productId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9b5c1d99-94c9-44ba-aaea-6e735da79c31",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9791d370-4484-4c04-a2e5-faf8b35c08f8",
+          "name": "POST /v1/stock-movements",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "stock-movements"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/stock-movements"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{productId}},\n  \"movementType\": \"IN\",\n  \"quantityChange\": 10,\n  \"remarks\": \"Supplier delivery\",\n  \"locationId\": {{locationId}},\n  \"idempotencyKey\": \"lab-stock-{{$guid}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "60aba797-0cc7-47e3-a883-bf24c3e5e229",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "809d841d-2f37-4aeb-ba76-b24e5fed6087",
+          "name": "GET /v1/stock-movements",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "stock-movements"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/stock-movements"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "011cee5d-6af3-4527-a037-cefcfb8345fd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c7eb5aa1-0620-4eec-a1f1-664e16e4b5b1",
+          "name": "POST /v1/purchase-orders",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "purchase-orders"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/purchase-orders"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierId\": {{supplierId}},\n  \"orderStatus\": \"Draft\",\n  \"locationId\": {{locationId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5eca2c6e-9a4f-47c2-8846-91ba4148cfa2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6b0c740d-d7eb-4986-8125-06525e79fbe7",
+          "name": "GET /v1/purchase-orders",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "purchase-orders"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/purchase-orders"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6931754d-db2e-4cef-b01e-ecf85c36e5bd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "26cce2bf-65cf-415a-86f5-19630653c304",
+          "name": "GET /v1/purchase-orders/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "purchase-orders",
+                "{{orderId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/purchase-orders/{{orderId}}"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a17983c0-5a7a-40e8-88b3-7382a40bd5c0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9b7567dc-4bc6-437d-a8b0-39c94eed969e",
+          "name": "PATCH /v1/purchase-orders/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "purchase-orders",
+                "{{orderId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/purchase-orders/{{orderId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderStatus\": \"Ordered\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "38f08446-8c4d-44db-89a7-c3b392c5974e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "909ae82e-e618-408b-8d88-a1d126cd77ed",
+          "name": "POST /v1/purchase-order-items",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "purchase-order-items"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/purchase-order-items"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"purchaseOrderId\": {{orderId}},\n  \"productId\": {{productId}},\n  \"quantityOrdered\": 20,\n  \"unitCost\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "361364ff-d2ed-4a71-b18c-3b33d8d4977c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "25bc2dbf-3740-4100-ae34-bbfc74cdf4ab",
+          "name": "GET /v1/purchase-order-items",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "purchase-order-items"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/purchase-order-items"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "15d947e3-2ced-45f5-91d9-5de7d50d45ce",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "28a5f1a7-f392-48bf-9957-d0f83ad04826",
+          "name": "POST /v1/sales",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "sales"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/sales"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{productId}},\n  \"quantitySold\": 2,\n  \"unitPriceAtSale\": 45,\n  \"locationId\": {{locationId}},\n  \"idempotencyKey\": \"lab-sale-{{$guid}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e40c5237-34c5-48c5-9cb8-a97d8bc3a323",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6521ca2f-1a33-46c3-9e17-c59fb8f73f0e",
+          "name": "GET /v1/sales",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "sales"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/sales"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a95d2b99-ab3e-4dd1-983e-e7ff68fcaefc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f01ae2e1-f5a0-4a2b-92b0-00c50887c39a",
+          "name": "GET /v1/users",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "users"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/users"
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cc843eef-b5bd-41ef-a255-9f0b07e7d414",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "312b6f87-04c7-49fd-9c91-87b8f1abe532",
+          "name": "POST /v1/users",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "users"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/users"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Lab Clerk {{runId}}\",\n  \"email\": \"lab-clerk-{{runId}}@example.test\",\n  \"role\": \"Clerk\",\n  \"isActive\": true,\n  \"password\": \"{{newUserPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b2e1197e-5db2-468e-970e-6628d653c9fc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "08d24b8d-d8c1-4aa3-91ea-f8f5a946a88f",
+          "name": "PATCH /v1/users/:id",
+          "request": {
+            "url": {
+              "path": [
+                "v1",
+                "users",
+                "{{userId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/users/{{userId}}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "185aad0a-24a1-4a37-809a-a422ef0cf37d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "type": "string",
+        "value": "{{token}}",
+        "key": "token"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "1e4c5e58-ec74-4d27-9314-a686b2f0101c",
+        "type": "text/javascript",
+        "exec": [
+          "if(pm.info.requestName==='03 Create supplier'||!pm.collectionVariables.get('runId'))pm.collectionVariables.set('runId',String(Date.now()));",
+          "pm.collectionVariables.set('today',new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "type": "any",
+      "value": "http://127.0.0.1:3001/api",
+      "key": "baseUrl"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "token"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "productId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "supplierId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "locationId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "destinationId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "orderItemId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "orderId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "auditId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "userId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "alertId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "notificationId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "reportId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "barcode"
+    }
+  ],
+  "info": {
+    "_postman_id": "8cf36179-8b86-497e-b78d-f5e015b3afb1",
+    "name": "SmartShelf - Compatible complete collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "73 backend routes. Start with the CRUD demonstration folder. Then configure IDs for the endpoint reference folders; they are examples, not a destructive unattended runner. Supply credentials in your local Postman environment. See docs/API.md.",
+      "type": "text/plain"
+    }
+  }
+}

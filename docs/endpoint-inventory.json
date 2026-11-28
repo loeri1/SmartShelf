@@ -1,0 +1,839 @@
+[
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": true,
+    "body": "LoginDto",
+    "operation": "login",
+    "tag": "Authentication"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/me",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "me",
+    "tag": "Authentication"
+  },
+  {
+    "method": "GET",
+    "path": "/products",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "products",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/products/barcode/:barcode",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "barcode",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/products/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "product",
+    "tag": "Catalog"
+  },
+  {
+    "method": "POST",
+    "path": "/products",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "ProductDto",
+    "operation": "createProduct",
+    "tag": "Catalog"
+  },
+  {
+    "method": "PUT",
+    "path": "/products/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "ProductDto",
+    "operation": "updateProduct",
+    "tag": "Catalog"
+  },
+  {
+    "method": "DELETE",
+    "path": "/products/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "deleteProduct",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/suppliers",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "suppliers",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/suppliers/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "supplier",
+    "tag": "Catalog"
+  },
+  {
+    "method": "POST",
+    "path": "/suppliers",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "SupplierDto",
+    "operation": "createSupplier",
+    "tag": "Catalog"
+  },
+  {
+    "method": "PUT",
+    "path": "/suppliers/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "SupplierDto",
+    "operation": "updateSupplier",
+    "tag": "Catalog"
+  },
+  {
+    "method": "DELETE",
+    "path": "/suppliers/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "deleteSupplier",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/categories",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "categories",
+    "tag": "Catalog"
+  },
+  {
+    "method": "POST",
+    "path": "/categories",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "NamedDto",
+    "operation": "category",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/locations",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "locations",
+    "tag": "Catalog"
+  },
+  {
+    "method": "POST",
+    "path": "/locations",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "NamedDto",
+    "operation": "location",
+    "tag": "Catalog"
+  },
+  {
+    "method": "GET",
+    "path": "/users",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "users",
+    "tag": "Operations"
+  },
+  {
+    "method": "POST",
+    "path": "/users",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "UserDto",
+    "operation": "createUser",
+    "tag": "Operations"
+  },
+  {
+    "method": "PATCH",
+    "path": "/users/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "UserPatchDto",
+    "operation": "updateUser",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/settings",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "settings",
+    "tag": "Operations"
+  },
+  {
+    "method": "PUT",
+    "path": "/settings",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "SettingsDto",
+    "operation": "updateSettings",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/inventory/balances",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "balances",
+    "tag": "Inventory"
+  },
+  {
+    "method": "GET",
+    "path": "/inventory/movements",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "movements",
+    "tag": "Inventory"
+  },
+  {
+    "method": "POST",
+    "path": "/inventory/movements",
+    "roles": [
+      "manager",
+      "clerk"
+    ],
+    "public": false,
+    "body": "StockDto",
+    "operation": "stock",
+    "tag": "Inventory"
+  },
+  {
+    "method": "POST",
+    "path": "/inventory/transfers",
+    "roles": [
+      "manager",
+      "clerk"
+    ],
+    "public": false,
+    "body": "TransferDto",
+    "operation": "transfer",
+    "tag": "Inventory"
+  },
+  {
+    "method": "GET",
+    "path": "/audits",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "audits",
+    "tag": "Inventory"
+  },
+  {
+    "method": "GET",
+    "path": "/audits/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "audit",
+    "tag": "Inventory"
+  },
+  {
+    "method": "POST",
+    "path": "/audits",
+    "roles": [
+      "manager",
+      "clerk"
+    ],
+    "public": false,
+    "body": "AuditDto",
+    "operation": "createAudit",
+    "tag": "Inventory"
+  },
+  {
+    "method": "POST",
+    "path": "/audits/:id/post",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "postAudit",
+    "tag": "Inventory"
+  },
+  {
+    "method": "GET",
+    "path": "/purchase-orders",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "list",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "GET",
+    "path": "/purchase-orders/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "get",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "POST",
+    "path": "/purchase-orders",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "OrderDto",
+    "operation": "create",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "PUT",
+    "path": "/purchase-orders/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "OrderDto",
+    "operation": "update",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "PATCH",
+    "path": "/purchase-orders/:id/status",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "StatusDto",
+    "operation": "status",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "DELETE",
+    "path": "/purchase-orders/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "remove",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "POST",
+    "path": "/purchase-orders/:id/receipts",
+    "roles": [
+      "manager",
+      "clerk"
+    ],
+    "public": false,
+    "body": "ReceiveDto",
+    "operation": "receive",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "GET",
+    "path": "/purchase-orders/:id/receipts",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "receipts",
+    "tag": "Purchasing"
+  },
+  {
+    "method": "GET",
+    "path": "/dashboard",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "dashboard",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/alerts",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "list",
+    "tag": "Operations"
+  },
+  {
+    "method": "POST",
+    "path": "/alerts/scan",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "scan",
+    "tag": "Operations"
+  },
+  {
+    "method": "PATCH",
+    "path": "/alerts/:id/acknowledge",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "acknowledge",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/notifications",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "notifications",
+    "tag": "Operations"
+  },
+  {
+    "method": "POST",
+    "path": "/notifications/:id/retry",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "retry",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/reports",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "listReports",
+    "tag": "Operations"
+  },
+  {
+    "method": "POST",
+    "path": "/reports",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "ReportDto",
+    "operation": "report",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/reports/:id/download",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "download",
+    "tag": "Operations"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/products",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "products",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/products/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "product",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/products",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "LabProductDto",
+    "operation": "createProduct",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "PUT",
+    "path": "/v1/products/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "LabProductDto",
+    "operation": "replaceProduct",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/products/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "LabProductPatchDto",
+    "operation": "patchProduct",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/products/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "deleteProduct",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/suppliers",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "suppliers",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/suppliers/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "supplier",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/suppliers",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "LabSupplierDto",
+    "operation": "createSupplier",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/suppliers/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "LabSupplierPatchDto",
+    "operation": "patchSupplier",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "DELETE",
+    "path": "/v1/suppliers/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "deleteSupplier",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/inventory",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "inventory",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/inventory/:id",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "inventoryRecord",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/stock-movements",
+    "roles": [
+      "manager",
+      "clerk"
+    ],
+    "public": false,
+    "body": "LabMovementDto",
+    "operation": "movement",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/stock-movements",
+    "roles": [
+      "manager",
+      "purchasing",
+      "clerk"
+    ],
+    "public": false,
+    "operation": "movements",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/purchase-orders",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "LabOrderDto",
+    "operation": "createOrder",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/purchase-orders",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "orders",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/purchase-orders/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "order",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/purchase-orders/:id",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "LabOrderStatusDto",
+    "operation": "orderStatus",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/purchase-order-items",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "body": "LabOrderItemDto",
+    "operation": "addOrderItem",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/purchase-order-items",
+    "roles": [
+      "manager",
+      "purchasing"
+    ],
+    "public": false,
+    "operation": "orderItems",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/sales",
+    "roles": [
+      "manager",
+      "clerk"
+    ],
+    "public": false,
+    "body": "LabSaleDto",
+    "operation": "sale",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/sales",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "sales",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/users",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "operation": "users",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/users",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "LabUserDto",
+    "operation": "user",
+    "tag": "Lab 05 versioned contract"
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/users/:id",
+    "roles": [
+      "manager"
+    ],
+    "public": false,
+    "body": "LabUserPatchDto",
+    "operation": "patchUser",
+    "tag": "Lab 05 versioned contract"
+  }
+]

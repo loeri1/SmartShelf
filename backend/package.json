@@ -1,0 +1,40 @@
+{
+  "name": "@smartshelf/backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start:dev": "tsc && node --watch dist/main.js",
+    "start": "node dist/main.js",
+    "db:migrate": "tsc && node dist/cli.js migrate",
+    "db:seed": "tsc && node dist/cli.js seed",
+    "db:export": "tsc && node dist/cli.js export",
+    "test": "node --test test/*.test.cjs",
+    "test:api": "node --test test/api.test.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/swagger": "^11.2.0",
+    "@nestjs/typeorm": "^11.0.0",
+    "@nestjs/schedule": "^6.0.0",
+    "typeorm": "^0.3.25",
+    "mysql2": "^3.14.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.5.0",
+    "helmet": "^8.1.0",
+    "@aws-sdk/client-s3": "^3.828.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/express": "^5.0.2",
+    "typescript": "^5.8.3",
+    "tsx": "^4.19.4"
+  }
+}
