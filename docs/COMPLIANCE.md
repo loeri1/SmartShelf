@@ -12,7 +12,7 @@ Sources: final-project guideline sections 2-7 and Cuario Lab 03 Parts A-D. Labs 
 | At least 20 endpoints; GET/POST/PUT or PATCH/DELETE | 73 business/auth method-path combinations | Implemented; endpoint inventory exported |
 | Correct relational design and ORM entities | Entity relations, ERD, dictionary, constraints | Implemented; MySQL exercised |
 | README, ignore dependencies/secrets | Root README/.gitignore and .env.example | Prepared |
-| Personal GitHub repository and instructor access | Private https://github.com/loeri1/SmartShelf | Instructor access still required |
+| Personal GitHub repository and instructor access | Public https://github.com/loeri1/SmartShelf | Public access verified; submit the repository link |
 | Five meaningful commits | Initial baseline captures existing implementation; earlier history was not fabricated | Continue real testing/refinement milestones and verify history before submission |
 | PDF documentation including TOC and required chapters | PROJECT.md and generated PDF | Prepared locally; review before submission |
 | Cover GitHub/video links | GitHub repository link added; video placeholder remains | Student must add the tested video link |
@@ -36,8 +36,8 @@ Sources: final-project guideline sections 2-7 and Cuario Lab 03 Parts A-D. Labs 
 - [ ] Follow the README on a clean checkout/database.
 - [ ] Import Postman, run the demonstration, and include actual screenshots.
 - [ ] Check the website on desktop and mobile, including scanner fallback.
-- [x] Create the private repository under your own GitHub account: https://github.com/loeri1/SmartShelf.
-- [ ] Grant and verify instructor access to the private repository.
+- [x] Create the public repository under your own GitHub account: https://github.com/loeri1/SmartShelf.
+- [x] Make the repository public so the instructor can review it without a collaborator invitation.
 - [ ] Use real incremental commits during your own reviewed development; do not manufacture history.
 - [ ] Record your own spoken 5-10 minute walkthrough and test the sharing link in incognito.
 - [ ] Prepare presentation slides, working laptop/database/API, and Q&A explanations.

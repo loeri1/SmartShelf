@@ -2,7 +2,7 @@
 
 Cloud-Based Retail Inventory Management System · Gerald T. Cuario · ITEC 116
 
-Source repository: [loeri1/SmartShelf](https://github.com/loeri1/SmartShelf) (private; grant your instructor access before submission).
+Source repository: [loeri1/SmartShelf](https://github.com/loeri1/SmartShelf) (public).
 
 A NestJS/TypeORM/MySQL backend and responsive React workspace for products, suppliers, inventory by location, stock intake and sales, transfers, physical audits, purchasing, low-stock alerts, and monthly reports. It carries forward the Lab 03 system while adopting the final project's mandatory stack.
 
@@ -123,4 +123,4 @@ scripts/         Local launch/stop and deliverable-generation helpers
 
 ## Submission status
 
-See `docs/COMPLIANCE.md`. The PDF documentation, SQL, API collection, and source are prepared. The private GitHub repository is linked above. This initial Git snapshot records the existing implementation; continue with genuine testing/refinement commits rather than recreating earlier development history. Instructor access, the minimum meaningful commit history, your narrated video, real browser/camera checks, and your presentation remain student tasks. No coursework was submitted.
+See `docs/COMPLIANCE.md`. The PDF documentation, SQL, API collection, and source are prepared. The public GitHub repository is linked above. This initial Git snapshot records the existing implementation; continue with genuine testing/refinement commits rather than recreating earlier development history. The minimum meaningful commit history, your narrated video, real browser/camera checks, and your presentation remain student tasks. No coursework was submitted.

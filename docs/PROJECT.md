@@ -4,7 +4,7 @@
 **Course:** ITEC 116 - IT Elective 4, Systems Integration and Architecture 2  
 **Project:** Individual Systems Integration Backend Prototype  
 **Instructor:** John Vincent A. Dallego, MIT  
-**GitHub repository:** https://github.com/loeri1/SmartShelf (private; instructor access required)  
+**GitHub repository:** https://github.com/loeri1/SmartShelf (public)  
 **Narrated video:** [PENDING: student must record, upload, and supply tested link]
 
 ## Table of contents
@@ -144,7 +144,7 @@ The Postman collection is exported and contains all endpoints, but a manual Post
 
 SmartShelf implements the required backend stack, authentication, relational database, complete business CRUD modules, and more than 20 endpoints. It extends the Lab 03 design into transactional inventory, purchasing, audit, alert, and reporting workflows with a responsive React client. The architecture separates validation, business rules, persistence, and external integrations, making request flow explainable during the defense.
 
-The source repository is https://github.com/loeri1/SmartShelf (private). Remaining student tasks are instructor repository access and genuine incremental development history, recording and sharing the narrated video, inserting its working cover link, collecting Postman screenshots, manual browser/hardware validation, preparing the final presentation, and submitting through Google Classroom. The initial commit captures the existing implementation; it does not reconstruct earlier lab development. Future improvements include delivery callbacks, distributed job coordination, dedicated supplier priorities, multi-line POS invoices, financial-grade costing, and additional UI accessibility testing.
+The source repository is https://github.com/loeri1/SmartShelf (public). Remaining student tasks are genuine incremental development history, recording and sharing the narrated video, inserting its working cover link, collecting Postman screenshots, manual browser/hardware validation, preparing the final presentation, and submitting through Google Classroom. The initial commit captures the existing implementation; it does not reconstruct earlier lab development. Future improvements include delivery callbacks, distributed job coordination, dedicated supplier priorities, multi-line POS invoices, financial-grade costing, and additional UI accessibility testing.
 
 ## 10. References
 
