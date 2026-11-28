@@ -4,7 +4,7 @@
 **Course:** ITEC 116 - IT Elective 4, Systems Integration and Architecture 2  
 **Instructor:** John Vincent A. Dallego, MIT  
 **GitHub:** https://github.com/loeri1/SmartShelf (public)  
-**Video:** Pending - I will add my tested sharing link after recording.
+**Video:** https://drive.google.com/file/d/1js7D9GiDQyUgEfOHfMLKCFdqNRNGsxyz/view?usp=sharing
 
 ## Table of contents
 
@@ -224,7 +224,7 @@ My collection used Intl, which was unavailable in the Postman sandbox. I replace
 
 ### What I still need to complete
 
-I still need to capture representative manual Postman screenshots, record my narration, test the video sharing link and add it to the cover. I also need to rehearse my separate live presentation.
+I have added my recording link to the cover. I still need to confirm viewer access in an incognito window, review the recording against the required duration and content, include representative Postman screenshots, and rehearse my separate live presentation.
 
 I have not verified scanner hardware, full visual/device accessibility, live Twilio delivery, live S3 storage, external HTTPS or unattended month-boundary execution. Newman evidence is not a claim of automated testing through the VS Code extension UI.
 
@@ -234,7 +234,7 @@ I developed a working local SmartShelf prototype that connects React to a NestJS
 
 My Products demonstration traces a request through the controller, service and repository to MySQL, then back as a response. Visible changes and recorded tests help me explain the interface behavior and stored data.
 
-My public repository has eight verified genuine commits, exceeding the minimum five. I still need to finish the recording, screenshots, manual checks and presentation before submitting all course deliverables.
+My public repository exceeds the minimum five genuine commits. My recording link is included on the cover; the remaining work is checking access and completeness, adding screenshots, completing manual checks and preparing my presentation.
 
 For future work, I would improve delivery callbacks, coordination across backend instances, supplier prioritization, multi-line sales and accessibility testing.
 

@@ -17,11 +17,11 @@ Latest audit: [REQUIREMENTS-RECHECK.md](REQUIREMENTS-RECHECK.md). November 28 re
 | Personal GitHub repository and instructor access | Public https://github.com/loeri1/SmartShelf | Public access verified; submit the repository link |
 | Five meaningful commits | Eight actual commits verified on main; earlier history was not fabricated | Minimum met |
 | PDF documentation including TOC and required chapters | PROJECT.md and generated PDF | Prepared locally; review before submission |
-| Cover GitHub/video links | GitHub repository link added; video placeholder remains | Student must add the tested video link |
+| Cover GitHub/video links | Public GitHub link and supplied Google Drive recording link added | Viewer access still needs an incognito check |
 | SQL database export | database/smartshelf.sql; users redacted/disabled | Generated from real demo database |
 | Postman collection export | postman/SmartShelf.postman_collection.json | Prepared; manual Postman run pending |
 | Representative API screenshots | Actual JSON evidence supplied; no fabricated screenshots | Student must capture Postman screenshots |
-| 5-10 minute narrated video in required order | Script in DEMO-AND-PRESENTATION.md | Student must record/upload/test link |
+| 5-10 minute narrated video in required order | Recording link supplied and added to cover | Duration, narration, required sequence and sharing access not independently verified |
 | Week 17 10-15 minute presentation plus Q&A | Outline and questions prepared | Student must rehearse/present |
 | React frontend | Responsive API-connected workspace | Build passed; visual/device QA pending |
 | Barcode workflows, intake, transfers, audits | Mobile web scanner, manual fallback and stock forms | API workflows tested; camera/hardware pending |
